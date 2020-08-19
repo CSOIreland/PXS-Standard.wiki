@@ -28,7 +28,8 @@ The main scope of the PXS Standard is to provide the following features:
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
 
-* The ordering of entries has no relevance to sorting or any other meaningful concept. 
+* The ordering of entries has no relevance to sorting or any other meaningful concept
+
 * All objects use a `CODE` as a key. The same codes are used across the different 
 •	language versions.
 
