@@ -24,8 +24,8 @@ The main scope of the PXS Standard is to provide the following features:
 * The _dot_ character `.` is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * The following syntax applies to each scalar type:
   * `String`: enclosed within _double-quote_ characters `"`. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
-  * `Number`: NOT enclosed within _double-quote_ characters. i.e. `123` or `123.45` 
-  * `Boolean`: NOT enclosed within _double-quote_ characters. i.e. `true` or `false` 
+  * `Number`: NOT enclosed within any characters. i.e. `123` or `123.45` 
+  * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
 
 * The ordering of entries has no relevance to sorting or any other meaningful concept. 
 * All objects use a `CODE` as a key. The same codes are used across the different 
