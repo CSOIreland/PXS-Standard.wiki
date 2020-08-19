@@ -6,10 +6,36 @@ This document is a **DRAFT** of the **PXS Standard**, including general rules an
 
 The main scope of the PXS Standard is to provide the following features:
 * Utilize a `text/plain` file type as digital support
-* Describe fully and unambiguously the statistical data & meta-data within a single **Dataset**
+* Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
 * Describe the Dataset to a _human user_ in a reasonably user-friendly way
 * Describe the Dataset to a _machine_ in a standardized and easy-to-parse way
 * Enable the dis-ambiguous exchange of the Dataset across different systems
 * Enable the dis-ambiguous dissemination of the Dataset to the general public
 
 **N.B.** The PXS Standard breaks any backward compatibility with existing PX Format.
+
+## Syntax 
+
+* All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS and coding-languages
+* Entries are identified by an `UPPER CASE` KEYWORD
+* KEYWORD definitions end with a _semi-colon_ character `;`
+* KEYWORD definitions may flow on multiple lines provided the _semi-colon_ character `;` is the end of the definition
+* The _back-slash_ character `\` is the escape character for the _double-quote_ character `"`
+* The _dot_ character `.` is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
+* The following syntax applies to each scalar type:
+  * `String`: enclosed within _double-quote_ characters `"`. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
+  * `Number`: NOT enclosed within _double-quote_ characters. i.e. `123` or `123.45` 
+  * `Boolean`: NOT enclosed within _double-quote_ characters. i.e. `true` or `false` 
+
+* The ordering of entries has no relevance to sorting or any other meaningful concept. 
+* All objects use a `CODE` as a key. The same codes are used across the different 
+•	language versions.
+
+????If an array of items is created, ordering is per the array order.
+??? An object entry may be assigned to more than once, provided the assignment refers to different object properties each time.
+??? An assignment may be repeated with different language flags where necessary.
+??? Order of entities is described by indexes rather than by the order in which they are listed
+??? Heading and Stub values are not used, however the builder is free to arrange the DATA field in rows and columns in any combination of rows and columns provided data order is maintained.
+
+•	There are no implicit dimensions. All dimensions, including the statistical dimension, must be declared and assigned.
+
