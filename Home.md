@@ -32,14 +32,16 @@ This section illustrates the general set of rules defining the structured statem
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
 * The following syntax applies to _structured types_:
-  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _scalar type_ and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. i.e. `[1234.56,null,"Hello World"]`.
-  * `Object`: enclosed within _curly-bracket_ `{}` characters and with each property separated by the _coma_ `,` character. Object properties are defined by using the _Key-Value Pair_ representation, where the Key is of type `String`, the Value can be any `scalar-type` and the separator is the _column_ `:` character. i.e. `{"id":1234.56,"test":null,"something":true}`
+  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _scalar type_ and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
+i.e. `[1234.56,null,"Hello World"]`.
+  * `Object`: enclosed within _curly-bracket_ `{}` characters and with each property separated by the _coma_ `,` character. Object properties are defined by using the _Key-Value Pair_ representation, where the Key is of type `String`, the Value can be any `scalar-type` and the separator is the _column_ `:` character. 
+i.e. `{"id":1234.56,"test":null,"something":true}`
 
 **N.B.** The assignment character of _equal_ `=` as well as the separator characters of _coma_ `,` and _column_ `:` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` or `{"id": 1234.56, "test": null}`
 
 
 ## KEYWORD Syntax
-KEYWORD(s) follow the general notion of an _Object_, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
+KEYWORD(s) follow the general notion of nesting, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
 
 * `("PROPERTY")`: a property is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
 * `("ATTRIBUTE")`: a attribute is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
