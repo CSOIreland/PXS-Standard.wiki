@@ -1,8 +1,8 @@
-# PXS Standard - DRAFT
+# PXS Standard - DRAFT 0.1
 
 ## Introduction
 
-This document is a **DRAFT** of the **PXS Standard**, including general rules and assumptions for layout.
+This document is the **DRAFT 0.1** of the **PXS Standard**, including general rules and assumptions for layout.
 
 The main scope of the PXS Standard is to provide the following features:
 * Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
@@ -43,9 +43,9 @@ i.e. `{"id":1234.56,"test":null,"something":true}`
 ## KEYWORD Syntax
 KEYWORD(s) follow the general notion of nesting, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
 
-* `("PROPERTY")`: a property is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
-* `("ATTRIBUTE")`: a attribute is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
-* `<"LANGUAGE">`: a attribute is named by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `("PROPERTY")`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
+* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
+* `<"LANGUAGE">`: a language is formed by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 KEYWORD(s) can then be expressed by the following structures:
 
@@ -56,8 +56,53 @@ KEYWORD(s) can then be expressed by the following structures:
 * `KEYWORD("PROPERTY")("ATTRIBUTE")`: with a property, an attribute and language neutral.
 * `KEYWORD("PROPERTY")("ATTRIBUTE")<"LANGUAGE">`: with a property, an attribute and a specified language.
 
-#### KEYWORD<"LANGUAGE">
-This section illustrates all the possible options to express a KEYWORD:
+## KEYWORD(s) List
+This section provides information about all available KEYWORD(s) with their properties, attributes and languages where applicable:
+
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: 
+  * Example: ``
+
+### PXS
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it is the version of the **PXS Standard** used within the document. The simple existence of this KEYWORD implies as well that the document complies with the **PXS Standard** in order to use an appropriate parser.
+  * Example: `PXS = "0.1";`
+
+### HREF
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it is the absolute **Hypertext REFerence** to the specific PXS document.
+  * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
+
+### MATRIX
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it is the identification code of the Dataset.
+  * Example: `MATRIX = "MSM01";`
+
+### TITLE<"LANGUAGE">
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it is the short title for the Dataset.
+  * Example: `TITLE<"en"> = "Consumer Price Index";`
+
+### DESCRIPTION<"LANGUAGE">
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it provides a general description of the Dataset. If custom formatting is required for any visualization purpose, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues.
+  * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] etc...";`
+
+### NOTE<"LANGUAGE">
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: it provides any additional text-based information about the Dataset.
+  * Example: `TITLE<"en"> = "Consumer Price Index";`
+* `MATRIX` (_mandatory_): it is of type `String` and it informs about the identification code of the Dataset. i.e. `MATRIX = "CPM01";`
+* `LANGUAGE` (_mandatory_): it is of type `Array` and it lists the available languages in the document. The records are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided. i.e. `LANGUAGE = ["en", "fi"];`
+* `TITLE` (_mandatory_): it is of type `String` and it informs about the identification code of the Dataset. i.e. `MATRIX = "CPM01";`
+
 * KEYWO
 
 * All objects use a `CODE` as a key. The same codes are used across the different 
