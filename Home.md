@@ -22,14 +22,19 @@ This section illustrates the general set of rules defining the structured statem
 * Entries are identified by an `UPPER CASE` KEYWORD
 * KEYWORD definitions end with a _semi-colon_ `;` character 
 * KEYWORD definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
-* The assignment operator for a KEYWORD is the _equal_ `=` character. Multiple _white-space_ characters (spaces, tabs, line-breaks) are also allowed before and after the the _equal_ `=` character: please refer to the regular expression `*\s=*\s`. This is to adhere to the majority of coding languages, provide coding flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `KEYWORD="Hello World";` etc...
+* The assignment operator for a KEYWORD is the _equal_ `=` character. Zero or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`) are also allowed before and after the _equal_ `=` character: this is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `KEYWORD="Hello World";` etc...
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
-* The following syntax applies to each scalar type:
+* The following syntax applies to _scalar types_:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
+* The following syntax applies to _structured types_:
+  * `Array`: enclosed within _square-bracket_ `[]` characters with each record separated by the _coma_ `,` character- Zero or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`) are also allowed before and after the _coma_ `,` character: this is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `[1234.56, null , "Hello World"]`
+  * `Object`: enclosed within _curly-bracket_ `{}` characters with each record separated by the _coma_ `,` character- Zero or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`) are also allowed before and after the _coma_ `,` character: this is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `[1234.56, null , "Hello World"]`
+* The following syntax applies to a _data type_:
+  * `Data`: a list of values where each record is represented by any _scalar type_ and separated by one or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`). i.e. `"Hello World" 1234 1234.56 null true   "This is an \"escaped\" word"`
 
 * The ordering of KEYWORD(s) in the document has no relevance to sorting or any other meaningful concept
 
@@ -38,7 +43,7 @@ KEYWORD(s) follow the general notion of an _Object_, having (optional) propertie
 
 * `("PROPERTY")`: a property is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
 * `("ATTRIBUTE")`: a attribute is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
-* `<"LANGUAGE">`: a attribute is named by a scalar type of `String`. It is enclosed within the _less-than_ `<`and _greater-than_ `>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language code. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `<"LANGUAGE">`: a attribute is named by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language code. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 KEYWORD(s) can then be expressed by the following structures:
 
