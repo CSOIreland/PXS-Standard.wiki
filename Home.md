@@ -101,13 +101,14 @@ This section provides information about all available KEYWORD(s) with their prop
   * Description: it provides any additional text-based information about the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
   * Example: `NOTE<"en"> = "This statistic complies with the EU directive of ...";`
 
-### COPYRIGHT("NAME")
+### COPYRIGHT(`"PROPERTY"`)
+  * `"PROPERTY"`: `"NAME"` or `"HREF"`
+##### COPYRIGHT("NAME")
   * Mandatory: **Yes**
   * Type: `String`
   * Description: it informs the name of the entity owning the Copyright of the Dataset.
   * Example: `COPYRIGHT("NAME") = "Statistic Finland";`
-
-### COPYRIGHT("HREF")
+##### COPYRIGHT("HREF")
   * Mandatory: **No**
   * Type: `String`
   * Description: it informs the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
@@ -118,6 +119,23 @@ This section provides information about all available KEYWORD(s) with their prop
   * Type: `Array`
   * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
   * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+
+### DIMENSION("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
+##### DIMENSION(`"INDEX-VALUE"`)("NAME")<"LANGUAGE
+##### DIMENSION(`"INDEX-VALUE"`)("NAME")
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
+  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+
+DIMENSION("TLIST(A1)")("NAME")<"en">="Census Year";
+DIMENSION("TLIST(A1)")("NAME")[ga]="Bliain an Daonáirimh";
+DIMENSION("TLIST(A1)")("ROLE")="TIME";
+DIMENSION("TLIST(A1)")("UNIT")="Kg"; (statistic)
+DIMENSION("TLIST(A1)")("PRECISION")=2; (statistic)
+DIMENSION("TLIST(A1)")("VALUE")[en]={1: "January", 2: "February"}
+DIMENSION("TLIST(A1)")("VALUE")[ga]={1: "dadasdsa", 2: "gfdg"}
+
 
 ### EXTENSION
 ##### EXTENSION("PROPERTY")
