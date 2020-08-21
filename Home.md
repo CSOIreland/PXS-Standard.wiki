@@ -101,12 +101,6 @@ This section provides information about all available KEYWORD(s) with their prop
   * Description: it provides any additional text-based information about the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
   * Example: `NOTE<"en"> = "This statistic complies with the EU directive of ...";`
 
-### INDEX
-  * Mandatory: **Yes**
-  * Type: `Array`
-  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
-  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
-
 ### COPYRIGHT("NAME")
   * Mandatory: **Yes**
   * Type: `String`
@@ -119,6 +113,20 @@ This section provides information about all available KEYWORD(s) with their prop
   * Description: it informs the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
   * Example: `COPYRIGHT("HREF") = "https://www.stat.fi";`
 
+### INDEX
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
+  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+
+### EXTENSION("PROPERTY")
+### EXTENSION("PROPERTY")<"LANGUAGE">
+### EXTENSION("PROPERTY")("ATTRIBUTE")
+### EXTENSION("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
+  * Mandatory: **No**
+  * Type: `String`, `Number`, `Boolean`, `Null`, `Array`, `Object`
+  * Description: it allows to extend the Standard with custom KEYWORDS. The properties and attributes are completely arbitrary. The languages (if required) must adhere to the one listed under the **LANGUAGE** KEYWORD. There is no limit to the number and variation of extensions. EXTENSION(s) are particularly usefulness to fulfill ad-hoc business requirements but they will not be generally available under the Standard.
+  * Example: `EXTENSION("OFFICIAL") = true;` or `EXTENSION("METHODOLOGY")("IDENTIFIER") = "Eurostat EC;` or `EXTENSION("METHODOLOGY")("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";` 
 
 
 
