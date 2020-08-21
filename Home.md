@@ -68,7 +68,7 @@ This section provides information about all available KEYWORD(s) with their prop
 ### HREF
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it is the absolute **Hypertext REFerence** to the specific PXS document.
+  * Description: it is the absolute **Hypertext REFerence** (i.e. HTTP(s) link) to the specific PXS document.
   * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
 
 ### MATRIX
@@ -90,7 +90,7 @@ This section provides information about all available KEYWORD(s) with their prop
   * Example: `TITLE<"en"> = "Consumer Price Index";`
 
 ### DESCRIPTION<"LANGUAGE">
-  * Mandatory: **Yes**
+  * Mandatory: **No**
   * Type: `String`
   * Description: it provides a general description of the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
@@ -101,8 +101,25 @@ This section provides information about all available KEYWORD(s) with their prop
   * Description: it provides any additional text-based information about the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
   * Example: `NOTE<"en"> = "This statistic complies with the EU directive of ...";`
 
+### INDEX
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
+  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
 
-INDEX=["TLIST(A1)", "Statistic", "C03367V04051", "C03367V04052"];
+### COPYRIGHT("NAME")
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: it informs the name of the entity owning the Copyright of the Dataset.
+  * Example: `COPYRIGHT("NAME") = "Statistic Finland";`
+
+### COPYRIGHT("HREF")
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: it informs the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
+  * Example: `COPYRIGHT("HREF") = "https://www.stat.fi";`
+
+
 
 
 
@@ -114,11 +131,4 @@ INDEX=["TLIST(A1)", "Statistic", "C03367V04051", "C03367V04052"];
 * All objects use a `CODE` as a key. The same codes are used across the different 
 •	language versions.
 
-????If an array of items is created, ordering is per the array order.
-??? An object entry may be assigned to more than once, provided the assignment refers to different object properties each time.
-??? An assignment may be repeated with different language flags where necessary.
-??? Order of entities is described by indexes rather than by the order in which they are listed
-??? Heading and Stub values are not used, however the builder is free to arrange the DATA field in rows and columns in any combination of rows and columns provided data order is maintained.
-
-•	There are no implicit dimensions. All dimensions, including the statistical dimension, must be declared and assigned.
 
