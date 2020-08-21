@@ -9,7 +9,7 @@ The main scope of the PXS Standard is to provide the following features:
 * Utilize a `text/plain` file type as digital support
 * Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
 * Describe the Dataset to a _human user_ in a reasonably user-friendly way
-* Describe the Dataset to a _machine_ in a standardized and easy-to-parse way, like using `RegEx` 
+* Describe the Dataset to a _machine_ in a standardized and easy-to-parse way, like using _Regular Expressions_ 
 * Enable the unambiguous exchange of the Dataset across different systems
 * Enable the unambiguous dissemination of the Dataset to the general public
 
@@ -34,20 +34,20 @@ This section illustrates the general set of rules defining the structured statem
 * The ordering of KEYWORD(s) in the document has no relevance to sorting or any other meaningful concept
 
 ## KEYWORD Syntax
-A KEYWORD follow the general concept of an _Object_, with (optional) properties `("PROPERTY")`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
+KEYWORD(s) follow the general notion of an _Object_, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
 
-* `("PROPERTY")`: a property is a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
-* `("ATTRIBUTE")`: a attribute is a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
-* `<"LANGUAGE">`: a attribute is a scalar type of `String`. It is enclosed within the _less-than_ `<`and _greater-than_ `>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language code.
+* `("PROPERTY")`: a property is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
+* `("ATTRIBUTE")`: a attribute is named by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
+* `<"LANGUAGE">`: a attribute is named by a scalar type of `String`. It is enclosed within the _less-than_ `<`and _greater-than_ `>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) language code. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
+KEYWORD(s) can then be expressed by the following structures:
 
-Here below is the list of all possible combinations:
-* `KEYWORD`
-* `KEYWORD<"LANGUAGE">`
-* KEYWORD("PROPERTY")
-* KEYWORD("PROPERTY")<"LANGUAGE">
-* KEYWORD("PROPERTY")("ATTRIBUTE")
-* KEYWORD("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
+* `KEYWORD`: with  no property, no attribute and language neutral.
+* `KEYWORD<"LANGUAGE">`: with no property, no attribute and a specified language.
+* `KEYWORD("PROPERTY")`: with a property, no attribute and language neutral.
+* `KEYWORD("PROPERTY")<"LANGUAGE">`: with a property, no attribute and a specified language.
+* `KEYWORD("PROPERTY")("ATTRIBUTE")`: with a property, an attribute and language neutral.
+* `KEYWORD("PROPERTY")("ATTRIBUTE")<"LANGUAGE">`: with a property, an attribute and a specified language.
 
 #### KEYWORD<"LANGUAGE">
 This section illustrates all the possible options to express a KEYWORD:
