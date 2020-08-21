@@ -59,11 +59,6 @@ KEYWORD(s) can then be expressed by the following structures:
 ## KEYWORD(s) List
 This section provides information about all available KEYWORD(s) with their properties, attributes and languages where applicable:
 
-  * Mandatory: **Yes**
-  * Type: `String`
-  * Description: 
-  * Example: ``
-
 ### PXS
   * Mandatory: **Yes**
   * Type: `String`
@@ -82,6 +77,12 @@ This section provides information about all available KEYWORD(s) with their prop
   * Description: it is the identification code of the Dataset.
   * Example: `MATRIX = "MSM01";`
 
+### LANGUAGE
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: it lists all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
+  * Example: `LANGUAGE = ["en", "fi"];`
+
 ### TITLE<"LANGUAGE">
   * Mandatory: **Yes**
   * Type: `String`
@@ -91,15 +92,20 @@ This section provides information about all available KEYWORD(s) with their prop
 ### DESCRIPTION<"LANGUAGE">
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it provides a general description of the Dataset. If custom formatting is required for any visualization purpose, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues.
-  * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] etc...";`
+  * Description: it provides a general description of the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
+  * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
 ### NOTE<"LANGUAGE">
   * Mandatory: **No**
   * Type: `String`
-  * Description: it provides any additional text-based information about the Dataset.
-  * Example: `TITLE<"en"> = "Consumer Price Index";`
-* `MATRIX` (_mandatory_): it is of type `String` and it informs about the identification code of the Dataset. i.e. `MATRIX = "CPM01";`
+  * Description: it provides any additional text-based information about the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
+  * Example: `NOTE<"en"> = "This statistic complies with the EU directive of ...";`
+
+
+INDEX=["TLIST(A1)", "Statistic", "C03367V04051", "C03367V04052"];
+
+
+
 * `LANGUAGE` (_mandatory_): it is of type `Array` and it lists the available languages in the document. The records are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided. i.e. `LANGUAGE = ["en", "fi"];`
 * `TITLE` (_mandatory_): it is of type `String` and it informs about the identification code of the Dataset. i.e. `MATRIX = "CPM01";`
 
