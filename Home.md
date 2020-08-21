@@ -2,9 +2,10 @@
 
 ## Introduction
 
-This document is a **DRAFT** of the **PXS Standard**, including general rules and assumptions for layout. 
+This document is a **DRAFT** of the **PXS Standard**, including general rules and assumptions for layout.
 
 The main scope of the PXS Standard is to provide the following features:
+* Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
 * Utilize a `text/plain` file type as digital support
 * Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
 * Describe the Dataset to a _human user_ in a reasonably user-friendly way
@@ -16,15 +17,16 @@ The main scope of the PXS Standard is to provide the following features:
 
 ## Syntax 
 
-* All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS and coding-languages
+The syntax illustrates the set of rules defining the structured statements and expressions:
+* All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS (Operating Systems) and coding-languages
 * Entries are identified by an `UPPER CASE` KEYWORD
-* KEYWORD definitions end with a _semi-colon_ character `;`
-* KEYWORD definitions may flow on multiple lines provided the _semi-colon_ character `;` is the end of the definition
-* The _back-slash_ character `\` is the escape character for the _double-quote_ character `"`
-* The _dot_ character `.` is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
+* KEYWORD definitions end with a _semi-colon_ `;` character 
+* KEYWORD definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
+* The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
+* The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * The following syntax applies to each scalar type:
-  * `String`: enclosed within _double-quote_ characters `"`. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
-  * `Number`: NOT enclosed within any characters. i.e. `123` or `123.45` 
+  * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
+  * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
 
