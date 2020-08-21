@@ -15,13 +15,14 @@ The main scope of the PXS Standard is to provide the following features:
 
 **N.B.** The PXS Standard breaks any backward compatibility with existing PX Format.
 
-## Syntax 
+## General Syntax 
 
-The syntax illustrates the set of rules defining the structured statements and expressions:
+This section illustrates the general set of rules defining the structured statements and expressions:
 * All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS (Operating Systems) and coding-languages
 * Entries are identified by an `UPPER CASE` KEYWORD
 * KEYWORD definitions end with a _semi-colon_ `;` character 
 * KEYWORD definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
+* The assignment operator for a KEYWORD is the _equal_ `=` character. Multiple _white-space_ characters (spaces, tabs, line-breaks) are also allowed before and after the the _equal_ `=` character: please refer to the regular expression `*\s=*\s`. This is to adhere to the majority of coding languages, provide coding flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `KEYWORD="Hello World";` etc...
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * The following syntax applies to each scalar type:
@@ -30,7 +31,12 @@ The syntax illustrates the set of rules defining the structured statements and e
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
 
-* The ordering of KEYWORDs has no relevance to sorting or any other meaningful concept
+* The ordering of KEYWORD(s) in the document has no relevance to sorting or any other meaningful concept
+
+## KEYWORD Syntax
+KEYWORD(s) follow the general concept of a name-spaced object with (optional) nested elements.
+This section illustrates all the possible options to express a KEYWORD:
+* KEYWO
 
 * All objects use a `CODE` as a key. The same codes are used across the different 
 •	language versions.
