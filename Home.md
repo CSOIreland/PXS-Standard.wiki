@@ -26,19 +26,15 @@ This section illustrates the general set of rules defining the structured statem
 * The assignment operator for a KEYWORD is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
-* The following syntax applies to _scalar types_:
+* The following syntax applies to _value types_:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
-* The following syntax applies to _structured types_:
   * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _scalar type_ and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
-  * `Object`: enclosed within _curly-bracket_ `{}` characters and with each property separated by the _coma_ `,` character. Object properties are defined by using the _Key-Value Pair_ representation, where the Key is of type `String`, the Value can be any `scalar-type` and the separator is the _column_ `:` character. 
-i.e. `{"id":1234.56,"test":null,"something":true}`
 
-**N.B.** The assignment character of _equal_ `=` as well as the separator characters of _coma_ `,` and _column_ `:` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks. See Regular Expression `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` or `{"id": 1234.56, "test": null}`
-
+**N.B.** The assignment character of _equal_ `=` and the separator characters of _coma_ `,` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
 
 ## KEYWORD Syntax
 KEYWORD(s) follow the general notion of nesting, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
