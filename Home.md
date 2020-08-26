@@ -19,15 +19,16 @@ The main scope of the PXS Standard is to provide the following features:
 
 This section illustrates the general set of rules defining the structured statements and expressions:
 * All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS (Operating Systems) and coding-languages
-* Entries are identified by an `UPPER CASE` KEYWORD
-* KEYWORD definitions end with a _semi-colon_ `;` character 
-* KEYWORD definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
-* The physical ordering of KEYWORD(s) in the document has no relevance to sorting or any other meaningful concept
-* The assignment operator for a KEYWORD is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
+* Entries are identified by an _UPPER CASE_ `KEYWORD`
+* `KEYWORD` definitions end with a _semi-colon_ `;` character 
+* `KEYWORD` definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
+* The physical ordering of `KEYWORD`(s) in the document has no relevance to sorting or any other meaningful concept
+* The assignment operator for a `KEYWORD` is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * The following syntax applies to _value types_:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
+  * `Date`: enclosed within _double-quote_ `"` character and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
@@ -37,91 +38,95 @@ i.e. `[1234.56,null,"Hello World"]`.
 **N.B.** The assignment character of _equal_ `=` and the separator characters of _coma_ `,` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
 
 ## KEYWORD Syntax
-KEYWORD(s) follow the general notion of nesting, having (optional) properties `("PROPERTY")` with (optional) attributes `("ATTRIBUTE")` and (optional) languages `("LANGUAGE")`. 
+`KEYWORD`(s) follow the general representation of an Object, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
 
-* `("PROPERTY")`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a KEYWORD. It is used to specify variations of the same KEYWORD under a nested level.
-* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters and it is attached to a PROPERTY. It is used to define a set of characteristic under the same property. 
-* `<"LANGUAGE">`: a language is formed by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any KEYWORD, PROPERTY or ATTRIBUTE. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `{"PROPERTY"}`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different characteristics of the same `KEYWORD` or simply create a nested level.
+* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `{"PROPERTY"}`. It is used to define a set of characteristic under the same property. 
+* `<"LANGUAGE">`: a language is formed by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
-KEYWORD(s) can then be expressed by the following structures:
+`KEYWORD`(s) can then be expressed by the following abstract structures:
 
 * `KEYWORD`: with  no property, no attribute and language neutral.
-* `KEYWORD<"LANGUAGE">`: with no property, no attribute and a specified language.
-* `KEYWORD("PROPERTY")`: with a property, no attribute and language neutral.
-* `KEYWORD("PROPERTY")<"LANGUAGE">`: with a property, no attribute and a specified language.
-* `KEYWORD("PROPERTY")("ATTRIBUTE")`: with a property, an attribute and language neutral.
-* `KEYWORD("PROPERTY")("ATTRIBUTE")<"LANGUAGE">`: with a property, an attribute and a specified language.
+* `KEYWORD<"LANGUAGE">`: with no property, no attribute and language specific.
+* `KEYWORD("ATTRIBUTE")`: with  no property, an attribute and language neutral.
+* `KEYWORD("ATTRIBUTE")<"LANGUAGE">``: with  no property, an attribute and language specific.
+* `KEYWORD{"PROPERTY"}`: with a property, no attribute and language neutral.
+* `KEYWORD{"PROPERTY"}<"LANGUAGE">`: with a property, no attribute and language specific.
+* `KEYWORD{"PROPERTY"}("ATTRIBUTE")`: with a property, an attribute and language neutral.
+* `KEYWORD{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">`: with a property, an attribute and and language specific.
 
 ## KEYWORD(s) List
-This section provides information about all available KEYWORD(s) with their properties, attributes and languages where applicable:
+This section provides information about all available `KEYWORD`(s) with their properties, attributes and languages where applicable:
 
 ### PXS
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it is the version of the **PXS Standard** used within the document. The simple existence of this KEYWORD implies as well that the document complies with the **PXS Standard** in order to use an appropriate parser.
+  * Description: the version of the **PXS Standard** used within the document. The simple existence of this `KEYWORD` implies as well that the document complies with the **PXS Standard** in order to validate and parse the document against a specific standard/version.
   * Example: `PXS = "0.1";`
 
 ### HREF
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it is the absolute **Hypertext REFerence** (i.e. HTTP(s) link) to the specific PXS document.
+  * Description: the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the specific PXS document.
   * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
 
 ### MATRIX
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it is the identification code of the Dataset.
+  * Description: the identification code of the Dataset.
   * Example: `MATRIX = "MSM01";`
 
-### LANGUAGE
+### LANGUAGES
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: it lists all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
+  * Description: list of all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
   * Example: `LANGUAGE = ["en", "fi"];`
 
 ### TITLE<"LANGUAGE">
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it is the short title for the Dataset.
+  * Description: the short title for the Dataset.
   * Example: `TITLE<"en"> = "Consumer Price Index";`
 
 ### DESCRIPTION<"LANGUAGE">
   * Mandatory: **No**
   * Type: `String`
-  * Description: it provides a general description of the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
+  * Description: the general description of the Dataset. 
+When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
 ### NOTE<"LANGUAGE">
   * Mandatory: **No**
   * Type: `String`
-  * Description: it provides any additional text-based information about the Dataset. It is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues ff custom formatting is required for any visualization purpose after parsing the document.
-  * Example: `NOTE<"en"> = "This statistic complies with the EU directive of ...";`
+  * Description: additional text-based information about the Dataset, language specific. 
+When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
+  * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
-### COPYRIGHT(`"PROPERTY"`)
-  * `"PROPERTY"`: `"NAME"` or `"HREF"`
+### COPYRIGHT(`"ATTRIBUTE"`)
+This entry can be broken down by the following attributes:
 ##### COPYRIGHT("NAME")
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: it informs the name of the entity owning the Copyright of the Dataset.
+  * Description: the name of the entity owning the Copyright of the Dataset.
   * Example: `COPYRIGHT("NAME") = "Statistic Finland";`
 ##### COPYRIGHT("HREF")
   * Mandatory: **No**
   * Type: `String`
-  * Description: it informs the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
+  * Description: the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
   * Example: `COPYRIGHT("HREF") = "https://www.stat.fi";`
 
-### INDEX
+### INDEXES
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
-  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+  * Description: the list of Statistical Dimensions codes described in the Dataset. The values in the array are of type `String`. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
+  * Example: `INDEXES= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
 
 ### DIMENSION("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
 ##### DIMENSION(`"INDEX-VALUE"`)("NAME")<"LANGUAGE
 ##### DIMENSION(`"INDEX-VALUE"`)("NAME")
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** KEYWORD according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
+  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
   * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
 
 DIMENSION("TLIST(A1)")("NAME")<"en">="Census Year";
@@ -134,13 +139,14 @@ DIMENSION("TLIST(A1)")("VALUE")[ga]={1: "dadasdsa", 2: "gfdg"}
 
 
 ### EXTENSION
-##### EXTENSION("PROPERTY")
-##### EXTENSION("PROPERTY")<"LANGUAGE">
-##### EXTENSION("PROPERTY")("ATTRIBUTE")
-##### EXTENSION("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
+This entry can be structured by using properties, attributes and languages as following:
+##### EXTENSION{"PROPERTY"}
+##### EXTENSION{"PROPERTY"}<"LANGUAGE">
+##### EXTENSION{"PROPERTY"}("ATTRIBUTE")
+##### EXTENSION{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">
   * Mandatory: **No**
   * Type: `String`, `Number`, `Boolean`, `Null`, `Array`, `Object`
-  * Description: it allows to extend the Standard with custom KEYWORDS. The properties and attributes are completely arbitrary. The languages (if required) must adhere to the one listed under the **LANGUAGE** KEYWORD. There is no limit to the number and variation of extensions. EXTENSION(s) are particularly usefulness to fulfill ad-hoc business requirements but they will not be generally available under the Standard.
+  * Description: it allows to extend the Standard with custom `KEYWORD`(s). The properties and attributes are completely arbitrary. The languages (if required) must adhere to the one listed under the **LANGUAGE** `KEYWORD`. There is no limit to the number and variation of extensions. EXTENSION(s) are particularly usefulness to fulfill ad-hoc business requirements but they will not be generally available under the Standard.
   * Example: `EXTENSION("OFFICIAL") = true;` or `EXTENSION("METHODOLOGY")("IDENTIFIER") = "Eurostat EC;` or `EXTENSION("METHODOLOGY")("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
 
