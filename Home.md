@@ -36,8 +36,12 @@ This section illustrates the general set of rules defining the structured statem
 * Structured value types:
   * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any Scalar value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
-
-**N.B.** The assignment character of _equal_ `=` and the separator characters of _coma_ `,` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
+* Any *Hypertext REFerence** such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) S rather then the _relative_ one (i.e. /home/subject). 
+* Zero (0) or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) are allowed before and after the following special characters: 
+  * _equal_ `=` (Assignment operator)
+  * _coma_ `,` (`Array` value separator)
+  * _semi-colon_ `;` (End of `KEYWORD` definition)
+This is to comply with the majority of coding languages, providing code-flexibility and human-readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
 
 ## KEYWORD Syntax
 `KEYWORD`(s) are oriented to a general Object representation, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
@@ -126,25 +130,56 @@ This entry can be broken down by the following attributes:
 ### INDEXES
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Statistical Dimensions codes described in the Dataset. The values in the array are of type `String`. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
-  * Example: `INDEXES= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+  * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String` and commonly referred as **INDEX*. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"ATTRIBUTE"}** `KEYWORD` associated to.
+  * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", C0233R02"];`
 
-### DIMENSION("PROPERTY")("ATTRIBUTE")<"LANGUAGE">
-##### DIMENSION(`"INDEX-VALUE"`)("NAME")<"LANGUAGE
-##### DIMENSION(`"INDEX-VALUE"`)("NAME")
+### ROLE(`"ATTRIBUTE"`)
+This entry can be broken down by the following attributes:
+##### ROLE("METRIC")
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: the Dimensions Code that identifies the statistic/metric in the Dataset. It must be a value from the **INDEXES** `KEYWORD`.
+  * Example: `ROLE("METRIC") = "S01C03";`
+##### ROLE("TIME")
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`.
+  * Example: `ROLE("METRIC") = "TLIST(A1)";`
+##### ROLE("CLASSIFICATION")
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: it lists the codes of the Statistical Dimensions described in the Dataset, such as Classifications, Metric, Time dimensions. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. The records in the array are of type `String`. 
-  * Example: `INDEX= ["STATISTIC", "TLIST(A1)", "C0233R01", C0233R02"];`
+  * Description: the Dimensions Codes that identify the classifications in the Dataset. they must be values from the **INDEXES** `KEYWORD`.
+  * Example: `INDEXES= ["C0233R01", C0233R02"];`
 
-DIMENSION("TLIST(A1)")("NAME")<"en">="Census Year";
-DIMENSION("TLIST(A1)")("NAME")[ga]="Bliain an Daonáirimh";
-DIMENSION("TLIST(A1)")("ROLE")="TIME";
-DIMENSION("TLIST(A1)")("UNIT")="Kg"; (statistic)
-DIMENSION("TLIST(A1)")("PRECISION")=2; (statistic)
-DIMENSION("TLIST(A1)")("VALUE")[en]={1: "January", 2: "February"}
-DIMENSION("TLIST(A1)")("VALUE")[ga]={1: "dadasdsa", 2: "gfdg"}
-
+### DIMENSION{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">
+This keyword provides the meta-data information related to every Dimensions in the Dataset.
+Each Dimension is identified by setting the `{"PROPERTY"}` to the relative Dimension Code (aka `{"INDEX"}`) taken from the **INDEXES** `KEYWORD`.
+These entries can be broken down by the following attributes:
+##### DIMENSION`{"INDEX"}`("NAME")<"LANGUAGE">
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: the name of the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("NAME")` applies to every Dimension role.
+  * Example: `DIMENSION{"TLIST(A1)"}("NAME")<"en"> = "Census Years";`
+##### DIMENSION`{"INDEX"}`("UNIT")<"LANGUAGE">
+  * Mandatory: **Yes**
+  * Type: `String`
+  * Description: the unit of the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("UNIT")` applies only to the Dimension having metric/statistic role.
+  * Example: `DIMENSION{"S01C03"}("UNIT")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+##### DIMENSION`{"INDEX"}`("PRECISION")
+  * Mandatory: **Yes**
+  * Type: `Number`
+  * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"INDEX"}`, language neutral. The attribute `("PRECISION")` applies only to the Dimension having metric/statistic role.
+  * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
+##### DIMENSION`{"INDEX"}`("CODES")
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: the list of Variable Codes described in the Dimension associated to the specified `{"INDEX"}`, language neutral. The attribute `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
+  * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi"];` 
+##### DIMENSION`{"INDEX"}`("VALUES")<"en">
+  * Mandatory: **Yes**
+  * Type: `Array`
+  * Description: the list of Variable Values described the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION`{"INDEX"}`("CODES")** `KEYWORD`.
+  * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
 
 ### EXTENSION
 This entry can be structured by using properties, attributes and languages as following:
