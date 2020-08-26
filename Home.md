@@ -26,9 +26,9 @@ This section illustrates the general set of rules defining the structured statem
 * The assignment operator for a `KEYWORD` is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
-* The following syntax applies to _value types_:
+* Value types:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
-  * `Date`: enclosed within _double-quote_ `"` character and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
+  * `Date`: enclosed within _double-quote_ `"` characters and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
@@ -38,13 +38,13 @@ i.e. `[1234.56,null,"Hello World"]`.
 **N.B.** The assignment character of _equal_ `=` and the separator characters of _coma_ `,` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
 
 ## KEYWORD Syntax
-`KEYWORD`(s) follow the general representation of an Object, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
+`KEYWORD`(s) are oriented to a general Object representation, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
 
-* `{"PROPERTY"}`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different characteristics of the same `KEYWORD` or simply create a nested level.
-* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `{"PROPERTY"}`. It is used to define a set of characteristic under the same property. 
+* `{"PROPERTY"}`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different properties the same `KEYWORD` or simply create an abstract nested level.
+* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"PROPERTY"}`. It is used to define a set of attributes against a `KEYWORD` or `KEYWORD{"PROPERTY"}`. 
 * `<"LANGUAGE">`: a language is formed by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
-`KEYWORD`(s) can then be expressed by the following abstract structures:
+`KEYWORD`(s) can then be expressed by the following general syntax:
 
 * `KEYWORD`: with  no property, no attribute and language neutral.
 * `KEYWORD<"LANGUAGE">`: with no property, no attribute and language specific.
