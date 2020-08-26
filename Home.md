@@ -1,4 +1,4 @@
-# PXS Standard - DRAFT 0.1 (Work in Progress)
+# PXS Standard - DRAFT 0.1
 
 ## Introduction
 
@@ -27,14 +27,14 @@ This section illustrates the general set of rules defining the structured statem
 * The assignment operator for a `KEYWORD` is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
-* Scalar value types:
+* _Scalar_ value types:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
   * `Date`: enclosed within _double-quote_ `"` characters and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
-* Structured value types:
-  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any Scalar value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
+* _Structured_ value types:
+  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _Scalar_ value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
 * Any *Hypertext REFerence** such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) S rather then the _relative_ one (i.e. /home/subject). 
 * Zero (0) or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) are allowed before and after the following special characters: 
@@ -46,9 +46,9 @@ This is to comply with the majority of coding languages, providing code-flexibil
 ## KEYWORD Syntax
 `KEYWORD`(s) are oriented to a general Object representation, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
 
-* `{"PROPERTY"}`: a property is represented by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different properties the same `KEYWORD` or simply create an abstract nested level.
-* `("ATTRIBUTE")`: a attribute is represented by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"PROPERTY"}`. It is used to define a set of attributes against a `KEYWORD` or `KEYWORD{"PROPERTY"}`. 
-* `<"LANGUAGE">`: a language is represented by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `{"PROPERTY"}`: a property is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different properties the same `KEYWORD` or simply create an abstract nested level.
+* `("ATTRIBUTE")`: a attribute is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"PROPERTY"}`. It is used to define a set of attributes against a `KEYWORD` or `KEYWORD{"PROPERTY"}`. 
+* `<"LANGUAGE">`: a language is represented by a type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
 
@@ -185,6 +185,19 @@ These entries can be broken down by the following attributes:
   * Type: `String`
   * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The attribute `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hencee only one **DIMENSION{"PROPERTY}("GEO")** `KEYWORD` can be specified in the Dataset.
   * Example: `DIMENSION{"C0233R02"}("GEO") = "https://map.repo.ie/counties_2020.json";`
+
+### DATA
+  * Mandatory: **No**
+  * Type: `Array`
+  * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
+Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"PROPERTY"}("CODES")** `KEYWORD`(s) as ordering input.
+  * Example: `DATA = [1234, 3456.78];`
+
+### STATUS
+  * Mandatory: **No**
+  * Type: `Array`It contains metadata at the observation level. When it takes an array form of the same size of value, it assigns a status to each data by position.
+  * Description: the list of observations against each data value. This `KEYWORD` is optional omitted when generating a PXS document containing meta-data information only. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must reflect the same ordring of the **DATA** `KEYWORD`(s).
+  * Example: `STATUS= ["Seasonally Adjusted", null];`
 
 ### EXTENSION
 This entry can be structured by using any property, attribute and language as following:
