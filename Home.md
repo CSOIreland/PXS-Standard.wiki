@@ -130,7 +130,7 @@ This entry can be broken down by the following attributes:
 ### INDEXES
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String` and commonly referred as **INDEX*. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"ATTRIBUTE"}** `KEYWORD` associated to.
+  * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String`. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"ATTRIBUTE"}** `KEYWORD` associated to.
   * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", C0233R02"];`
 
 ### ROLE`("ATTRIBUTE")`
