@@ -1,4 +1,4 @@
-# PXS Standard - DRAFT 0.1
+# PXS Standard - DRAFT 0.1 (Work in Progress)
 
 ## Introduction
 
@@ -20,19 +20,21 @@ The main scope of the PXS Standard is to provide the following features:
 This section illustrates the general set of rules defining the structured statements and expressions:
 * All characters are `CaSe SeNsItIvE` to provide full compatibility across any OS (Operating Systems) and coding-languages
 * Entries are identified by an _UPPER CASE_ `KEYWORD`
+* `KEYWORD`(s) names are in _UPPER CASE_ characters
 * `KEYWORD` definitions end with a _semi-colon_ `;` character 
 * `KEYWORD` definitions may flow on multiple lines provided the _semi-colon_ `;` character is the end of the definition
 * The physical ordering of `KEYWORD`(s) in the document has no relevance to sorting or any other meaningful concept
 * The assignment operator for a `KEYWORD` is the _equal_ `=` character. i.e. `KEYWORD="Hello World";`
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
-* Value types:
+* Scalar value types:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
   * `Date`: enclosed within _double-quote_ `"` characters and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
-  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _scalar type_ and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
+* Structured value types:
+  * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any Scalar value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
 
 **N.B.** The assignment character of _equal_ `=` and the separator characters of _coma_ `,` allow for zero or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) before and after them. This is to adhere to the majority of coding languages, providing code flexibility and human readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
@@ -40,9 +42,9 @@ i.e. `[1234.56,null,"Hello World"]`.
 ## KEYWORD Syntax
 `KEYWORD`(s) are oriented to a general Object representation, having (optional) properties `{"PROPERTY"}`, (optional) attributes `("ATTRIBUTE")` and (optional) languages `<"LANGUAGE">`. 
 
-* `{"PROPERTY"}`: a property is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different properties the same `KEYWORD` or simply create an abstract nested level.
-* `("ATTRIBUTE")`: a attribute is formed by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"PROPERTY"}`. It is used to define a set of attributes against a `KEYWORD` or `KEYWORD{"PROPERTY"}`. 
-* `<"LANGUAGE">`: a language is formed by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `{"PROPERTY"}`: a property is represented by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to specify different properties the same `KEYWORD` or simply create an abstract nested level.
+* `("ATTRIBUTE")`: a attribute is represented by a scalar type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"PROPERTY"}`. It is used to define a set of attributes against a `KEYWORD` or `KEYWORD{"PROPERTY"}`. 
+* `<"LANGUAGE">`: a language is represented by a scalar type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"PROPERTY"}`or `("ATTRIBUTE")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
 
@@ -95,6 +97,12 @@ This section provides information about all available `KEYWORD`(s) with their pr
 When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
+### UPDATED
+  * Mandatory: **No**
+  * Type: `Date`
+  * Description: the date and time the Dataset was last updated.
+  * Example: `UPDATED = "2020-08-20T13:54.143";`
+
 ### NOTE<"LANGUAGE">
   * Mandatory: **No**
   * Type: `String`
@@ -145,8 +153,8 @@ This entry can be structured by using properties, attributes and languages as fo
 ##### EXTENSION{"PROPERTY"}("ATTRIBUTE")
 ##### EXTENSION{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">
   * Mandatory: **No**
-  * Type: `String`, `Number`, `Boolean`, `Null`, `Array`, `Object`
-  * Description: it allows to extend the Standard with custom `KEYWORD`(s). The properties and attributes are completely arbitrary. The languages (if required) must adhere to the one listed under the **LANGUAGE** `KEYWORD`. There is no limit to the number and variation of extensions. EXTENSION(s) are particularly usefulness to fulfill ad-hoc business requirements but they will not be generally available under the Standard.
-  * Example: `EXTENSION("OFFICIAL") = true;` or `EXTENSION("METHODOLOGY")("IDENTIFIER") = "Eurostat EC;` or `EXTENSION("METHODOLOGY")("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
+  * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
+  * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the PXS Standard.
+  * Example: `EXTENSION("OFFICIAL") = true;` or `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` or `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
 
