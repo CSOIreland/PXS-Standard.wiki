@@ -88,16 +88,16 @@ This section provides information about all available `KEYWORD`(s) with their pr
   * Description: list of all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
   * Example: `LANGUAGE = ["en", "fi"];`
 
-### TITLE<"LANGUAGE">
+### TITLE`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the short title for the Dataset.
+  * Description: the short title for the Dataset, language specific.
   * Example: `TITLE<"en"> = "Consumer Price Index";`
 
-### DESCRIPTION<"LANGUAGE">
+### DESCRIPTION`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`
-  * Description: the general description of the Dataset. 
+  * Description: the general description of the Dataset, language specific.
 When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
@@ -107,14 +107,14 @@ When custom formatting is required, then it is recommended to use the [BBCode](h
   * Description: the date and time the Dataset was last updated.
   * Example: `UPDATED = "2020-08-20T13:54.143";`
 
-### NOTE<"LANGUAGE">
+### NOTE`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dataset, language specific. 
 When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
   * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
-### COPYRIGHT(`"ATTRIBUTE"`)
+### COPYRIGHT`("ATTRIBUTE")`
 This entry can be broken down by the following attributes:
 ##### COPYRIGHT("NAME")
   * Mandatory: **Yes**
@@ -133,7 +133,7 @@ This entry can be broken down by the following attributes:
   * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String` and commonly referred as **INDEX*. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"ATTRIBUTE"}** `KEYWORD` associated to.
   * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", C0233R02"];`
 
-### ROLE(`"ATTRIBUTE"`)
+### ROLE`("ATTRIBUTE")`
 This entry can be broken down by the following attributes:
 ##### ROLE("METRIC")
   * Mandatory: **Yes**
@@ -151,42 +151,42 @@ This entry can be broken down by the following attributes:
   * Description: the Dimensions Codes that identify the classifications in the Dataset. they must be values from the **INDEXES** `KEYWORD`.
   * Example: `INDEXES= ["C0233R01", C0233R02"];`
 
-### DIMENSION{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">
+### DIMENSION`{"PROPERTY"}``("ATTRIBUTE")``<"LANGUAGE">`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
-Each Dimension is identified by setting the `{"PROPERTY"}` to the relative Dimension Code (aka `{"INDEX"}`) taken from the **INDEXES** `KEYWORD`.
+Each Dimension is identified by setting the `{"PROPERTY"}` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
 These entries can be broken down by the following attributes:
-##### DIMENSION`{"INDEX"}`("NAME")<"LANGUAGE">
+##### DIMENSION`{"PROPERTY}`("NAME")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the name of the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("NAME")` applies to every Dimension role.
   * Example: `DIMENSION{"TLIST(A1)"}("NAME")<"en"> = "Census Years";`
-##### DIMENSION`{"INDEX"}`("UNIT")<"LANGUAGE">
+##### DIMENSION`{"PROPERTY"}`("UNIT")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the unit of the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("UNIT")` applies only to the Dimension having metric/statistic role.
   * Example: `DIMENSION{"S01C03"}("UNIT")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`{"INDEX"}`("PRECISION")
+##### DIMENSION`{"PROPERTY"}`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
   * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"INDEX"}`, language neutral. The attribute `("PRECISION")` applies only to the Dimension having metric/statistic role.
   * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`{"INDEX"}`("CODES")
+##### DIMENSION`{"PROPERTY"}`("CODES")
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Codes described in the Dimension associated to the specified `{"INDEX"}`, language neutral. The attribute `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
   * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi"];` 
-##### DIMENSION`{"INDEX"}`("VALUES")<"en">
+##### DIMENSION`{"PROPERTY"}`("VALUES")`<"en">`
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION`{"INDEX"}`("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
 
 ### EXTENSION
-This entry can be structured by using properties, attributes and languages as following:
-##### EXTENSION{"PROPERTY"}
-##### EXTENSION{"PROPERTY"}<"LANGUAGE">
-##### EXTENSION{"PROPERTY"}("ATTRIBUTE")
-##### EXTENSION{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">
+This entry can be structured by using any property, attribute and language as following:
+##### EXTENSION`{"PROPERTY"}`
+##### EXTENSION`{"PROPERTY"}``<"LANGUAGE">`
+##### EXTENSION`{"PROPERTY"}``("ATTRIBUTE")`
+##### EXTENSION`{"PROPERTY"}``("ATTRIBUTE")``<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
   * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the PXS Standard.
