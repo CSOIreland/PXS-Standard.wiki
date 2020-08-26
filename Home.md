@@ -195,8 +195,8 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
 
 ### STATUS
   * Mandatory: **No**
-  * Type: `Array`It contains metadata at the observation level. When it takes an array form of the same size of value, it assigns a status to each data by position.
-  * Description: the list of observations against each data value. This `KEYWORD` is optional omitted when generating a PXS document containing meta-data information only. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must reflect the same ordring of the **DATA** `KEYWORD`(s).
+  * Type: `Array`
+  * Description: the list of meta-observations against each data value. This `KEYWORD` is optional and omitted when generating a PXS document containing meta-data information only. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s).
   * Example: `STATUS= ["Seasonally Adjusted", null];`
 
 ### EXTENSION
@@ -208,6 +208,9 @@ This entry can be structured by using any property, attribute and language as fo
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
   * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the PXS Standard.
-  * Example: `EXTENSION("OFFICIAL") = true;` or `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` or `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
+  * Examples: 
+    - `EXTENSION("OFFICIAL") = true;` 
+    - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
+    - `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
 
