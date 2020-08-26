@@ -178,22 +178,13 @@ These entries can be broken down by the following attributes:
 ##### DIMENSION`{"PROPERTY"}`("VALUES")`<"en">`
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Variable Values described the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION`{"INDEX"}`("CODES")** `KEYWORD`.
+  * Description: the list of Variable Values described the Dimension associated to the specified `{"INDEX"}`, language specific. The attribute `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"INDEX"}("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
 ##### DIMENSION`{"PROPERTY}`("GEO")`
   * Mandatory: **No**
   * Type: `String`
-  * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The attribute `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hencee only one **DIMENSION`{"PROPERTY}`("GEO")`** `KEYWORD` can be specified in the Dataset.
+  * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The attribute `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hencee only one **DIMENSION{"PROPERTY}("GEO")** `KEYWORD` can be specified in the Dataset.
   * Example: `DIMENSION{"C0233R02"}("GEO") = "https://map.repo.ie/counties_2020.json";`
-
-
-
-
-### HREF
-  * Mandatory: **Yes**
-  * Type: `String`
-  * Description: the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the specific PXS document.
-  * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
 
 ### EXTENSION
 This entry can be structured by using any property, attribute and language as following:
