@@ -55,7 +55,7 @@ This is to comply with the majority of coding languages, providing code-flexibil
 * `KEYWORD`: with  no property, no attribute and language neutral.
 * `KEYWORD<"LANGUAGE">`: with no property, no attribute and language specific.
 * `KEYWORD("ATTRIBUTE")`: with  no property, an attribute and language neutral.
-* `KEYWORD("ATTRIBUTE")<"LANGUAGE">``: with  no property, an attribute and language specific.
+* `KEYWORD("ATTRIBUTE")<"LANGUAGE">`: with  no property, an attribute and language specific.
 * `KEYWORD{"PROPERTY"}`: with a property, no attribute and language neutral.
 * `KEYWORD{"PROPERTY"}<"LANGUAGE">`: with a property, no attribute and language specific.
 * `KEYWORD{"PROPERTY"}("ATTRIBUTE")`: with a property, an attribute and language neutral.
@@ -151,7 +151,7 @@ This entry can be broken down by the following attributes:
   * Description: the Dimensions Codes that identify the classifications in the Dataset. they must be values from the **INDEXES** `KEYWORD`.
   * Example: `INDEXES= ["C0233R01", C0233R02"];`
 
-### DIMENSION`{"PROPERTY"}``("ATTRIBUTE")``<"LANGUAGE">`
+### DIMENSION`{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
 Each Dimension is identified by setting the `{"PROPERTY"}` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
 These entries can be broken down by the following attributes:
@@ -184,9 +184,9 @@ These entries can be broken down by the following attributes:
 ### EXTENSION
 This entry can be structured by using any property, attribute and language as following:
 ##### EXTENSION`{"PROPERTY"}`
-##### EXTENSION`{"PROPERTY"}``<"LANGUAGE">`
-##### EXTENSION`{"PROPERTY"}``("ATTRIBUTE")`
-##### EXTENSION`{"PROPERTY"}``("ATTRIBUTE")``<"LANGUAGE">`
+##### EXTENSION`{"PROPERTY"}<"LANGUAGE">`
+##### EXTENSION`{"PROPERTY"}("ATTRIBUTE")`
+##### EXTENSION`{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
   * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the PXS Standard.
