@@ -67,7 +67,7 @@ This section provides information about all available `KEYWORD`(s) with their pr
 ### PXS
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the version of the **PXS Standard** used within the document. The simple existence of this `KEYWORD` implies as well that the document complies with the **PXS Standard** in order to validate and parse the document against a specific standard/version.
+  * Description: the version of the **PXS Standard** used within the document, in order to validate and parse the document against a specific standard/version.
   * Example: `PXS = "0.1";`
 
 ### HREF
