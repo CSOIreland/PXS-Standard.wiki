@@ -36,7 +36,7 @@ This section illustrates the general set of rules defining the structured statem
 * _Structured_ value types:
   * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _Scalar_ value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
-* Any *Hypertext REFerence** such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) S rather then the _relative_ one (i.e. /home/subject). 
+* Any HREF (Hypertext REFerence) such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) S rather then the _relative_ one (i.e. /home/subject). 
 * Zero (0) or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) are allowed before and after the following special characters: 
   * _equal_ `=` (Assignment operator)
   * _coma_ `,` (`Array` value separator)
