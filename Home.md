@@ -183,7 +183,7 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
-##### DIMENSION`{"IDENTITY}`("GEO")`
+##### DIMENSION`{"IDENTITY}`("GEO")
   * Mandatory: **No**
   * Type: `String`
   * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The property `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hencee only one **DIMENSION{"IDENTITY}("GEO")** `KEYWORD` can be specified in the Dataset.
