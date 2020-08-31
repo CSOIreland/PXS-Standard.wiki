@@ -163,11 +163,11 @@ These entries can be broken down by the following properties:
   * Type: `String`
   * Description: the name of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("NAME")` applies to every Dimension role.
   * Example: `DIMENSION{"TLIST(A1)"}("NAME")<"en"> = "Census Years";`
-##### DIMENSION`{"IDENTITY"}`("UNIT")`<"LANGUAGE">`
+##### DIMENSION`{"IDENTITY"}`("UNITS")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the unit of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNIT")` applies only to the Dimension having metric/statistic role.
-  * Example: `DIMENSION{"S01C03"}("UNIT")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+  * Description: the units of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNITS")` applies only to the Dimension having metric/statistic role.
+  * Example: `DIMENSION{"S01C03"}("UNITS")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`{"IDENTITY"}`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
