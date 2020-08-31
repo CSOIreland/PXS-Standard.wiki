@@ -36,18 +36,21 @@ This section illustrates the general set of rules defining the structured statem
 * _Structured_ value types:
   * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _Scalar_ value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
 i.e. `[1234.56,null,"Hello World"]`.
-* Any HREF (Hypertext REFerence) such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) S rather then the _relative_ one (i.e. /home/subject). 
-* Zero (0) or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) are allowed before and after the following special characters: 
-  * _equal_ `=` (Assignment operator)
-  * _coma_ `,` (`Array` value separator)
-  * _semi-colon_ `;` (End of `KEYWORD` definition)
-This is to comply with the majority of coding languages, providing code-flexibility and human-readability. i.e. `KEYWORD = "Hello World";` or `[1234.56, null]` etc...
+* Any HREF (Hypertext REFerence) such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) rather then the _relative_ one (i.e. /home/subject). 
+* Zero (0) or more _white-space_ characters (spaces, tabs, line-breaks (see _Regular Expression_ `*\s`) are allowed before and after the following special characters.  This is to comply with the majority of coding languages, providing code-flexibility and human-readability. i.e. `KEYWORD = "Hello World";` or `[ 1234.56, null ]` etc...
+  * _equal_ `=` 
+  * _coma_ `,` 
+  * _semi-colon_ `;` 
+  * _round-brackets_ `()`
+  * _curly-brackets_ `{}` 
+  * _less/greater-than_ `<>`
+
 
 ## KEYWORD Syntax
 `KEYWORD`(s) are oriented to a general Object representation, having (optional) identities `{"IDENTITY"}`, (optional) properties `("PROPERTY")` and (optional) languages `<"LANGUAGE">`. 
 
-* `{"IDENTITY"}`: an identity is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
-* `("PROPERTY")`: a property is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `KEYWORD{"IDENTITY"}`. 
+* `{"IDENTITY"}`: an identity is represented by a type of `String`. It is enclosed within the _curly-brackets_ `{}` characters, it is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
+* `("PROPERTY")`: a property is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `{"IDENTITY"}`. 
 * `<"LANGUAGE">`: a language is represented by a type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
@@ -71,7 +74,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Example: `PXS = "0.1";`
 
 ### HREF
-  * Mandatory: **Yes**
+  * Mandatory: **No**
   * Type: `String`
   * Description: the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the specific PXS document.
   * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
@@ -98,7 +101,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
-When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
+When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
 ### UPDATED
@@ -111,7 +114,7 @@ When custom formatting is required, then it is recommended to use the [BBCode](h
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dataset, language specific. 
-When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing and visualizing the document.
+When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web
   * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
 ### COPYRIGHT`("PROPERTY")`
@@ -158,27 +161,27 @@ These entries can be broken down by the following properties:
 ##### DIMENSION`{"IDENTITY}`("NAME")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the name of the Dimension associated to the specified `{"INDEX"}`, language specific. The property `("NAME")` applies to every Dimension role.
+  * Description: the name of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("NAME")` applies to every Dimension role.
   * Example: `DIMENSION{"TLIST(A1)"}("NAME")<"en"> = "Census Years";`
 ##### DIMENSION`{"IDENTITY"}`("UNIT")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the unit of the Dimension associated to the specified `{"INDEX"}`, language specific. The property `("UNIT")` applies only to the Dimension having metric/statistic role.
+  * Description: the unit of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNIT")` applies only to the Dimension having metric/statistic role.
   * Example: `DIMENSION{"S01C03"}("UNIT")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`{"IDENTITY"}`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
-  * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"INDEX"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having metric/statistic role.
+  * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having metric/statistic role.
   * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`{"IDENTITY"}`("CODES")
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Variable Codes described in the Dimension associated to the specified `{"INDEX"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
+  * Description: the list of Variable Codes described in the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
   * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi"];` 
 ##### DIMENSION`{"IDENTITY"}`("VALUES")`<"en">`
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Variable Values described the Dimension associated to the specified `{"INDEX"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"INDEX"}("CODES")** `KEYWORD`.
+  * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
 ##### DIMENSION`{"IDENTITY}`("GEO")`
   * Mandatory: **No**
