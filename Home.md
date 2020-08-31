@@ -29,7 +29,7 @@ This section illustrates the general set of rules defining the structured statem
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * _Scalar_ value types:
   * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
-  * `Date`: enclosed within _double-quote_ `"` characters and using the pattern "yyyy-mm-ddThh:mm.ss.sssZ" in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
+  * `Date`: enclosed within _double-quote_ `"` characters and using the pattern `yyyy-mm-ddThh:mm.ss.sssZ` in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
   * `Null`: NOT enclosed within any characters. i.e. `null`
