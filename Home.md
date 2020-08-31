@@ -1,8 +1,8 @@
-# PXS Standard - DRAFT 0.1
+# PXS (Standard) - DRAFT 0.1
 
 ## Introduction
 
-This document is the **DRAFT 0.1** of the **PXS Standard**, including general rules and assumptions for layout.
+This document is the **DRAFT 0.1** of the **PXS (Standard)**, including general rules and assumptions for layout.
 
 The main scope of the PXS Standard is to provide the following features:
 * Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
@@ -13,7 +13,7 @@ The main scope of the PXS Standard is to provide the following features:
 * Enable the unambiguous exchange of the Dataset across different systems
 * Enable the unambiguous dissemination of the Dataset to the general public
 
-**N.B.** The PXS Standard breaks any backward compatibility with existing PX Format.
+**N.B.** The PXS (Standard) breaks any backward compatibility with existing PX Format.
 
 ## General Syntax 
 
@@ -67,7 +67,7 @@ This section provides information about all available `KEYWORD`(s) with their pr
 ### PXS
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the version of the **PXS Standard** used within the document, in order to validate and parse the document against a specific standard/version.
+  * Description: the version of the **PXS (Standard)** used within the document, in order to validate and parse the document against a specific standard/version.
   * Example: `PXS = "0.1";`
 
 ### HREF
@@ -207,7 +207,7 @@ This entry can be structured by using any property, attribute and language as fo
 ##### EXTENSION`{"PROPERTY"}("ATTRIBUTE")<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
-  * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the PXS Standard.
+  * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The properties and attributes are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the **PXS (Standard)**.
   * Examples: 
     - `EXTENSION("OFFICIAL") = true;` 
     - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
