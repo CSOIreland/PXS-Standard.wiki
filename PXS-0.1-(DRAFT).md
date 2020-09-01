@@ -2,9 +2,9 @@
 
 ## Introduction
 
-This document is the **DRAFT 0.1** of the **PXS (Standard)**, including general rules and assumptions for layout.
+This document is the **DRAFT 0.1** of the **PXS (Standard)**, including general rules and assumptions for layout. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.1.draft.pxs) as a sample.
 
-The main scope of this document is to provide the following features:
+The main scope of this version is to provide the following features:
 * Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
 * Utilize a `text/plain` file type as digital support
 * Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
