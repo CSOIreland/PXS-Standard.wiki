@@ -1,4 +1,4 @@
-# PXS 0.1 `DRAFT`
+# PXS (Standard) - Version 0.1 `DRAFT`
 
 ## Introduction
 
