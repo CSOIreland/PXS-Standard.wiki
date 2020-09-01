@@ -146,7 +146,7 @@ This entry can be broken down by the following properties:
 ##### ROLE("TIME")
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the Time Syntax Recommendation section for more information.
+  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the [Time Syntax (recommendations)](#Time-Syntax-recommendation) section for more information.
   * Example: `ROLE("TIME") = "TLIST(A1)";`
 ##### ROLE("CLASSIFICATION")
   * Mandatory: **Yes**
@@ -216,7 +216,7 @@ This entry can be structured by using any identity, property and language as fol
     - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
     - `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
-## Time Syntax Recommendations
+## Time Syntax (recommendation)
 
 The standard targets specifically _Statistical Datasets_, implying the existence of a Time Dimension (see **ROLE("TIME")** above), also generically known as a Period: _"A reference period is the time period for which statistical results are collected or calculated and to which the data refer"_ by [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Reference_period)
 
