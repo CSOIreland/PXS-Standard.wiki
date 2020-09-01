@@ -146,13 +146,13 @@ This entry can be broken down by the following properties:
 ##### ROLE("TIME")
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`.
-  * Example: `ROLE("METRIC") = "TLIST(A1)";`
+  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the Time Syntax Recommendation section for more information.
+  * Example: `ROLE("TIME") = "TLIST(A1)";`
 ##### ROLE("CLASSIFICATION")
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the Dimensions Codes that identify the classifications in the Dataset. They must be values from the **INDEXES** `KEYWORD`.
-  * Example: `INDEXES= ["C0233R01", "C0233R02"];`
+  * Example: `ROLE("CLASSIFICATION") = ["C0233R01", "C0233R02"];`
 
 ### DIMENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
@@ -216,4 +216,25 @@ This entry can be structured by using any identity, property and language as fol
     - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
     - `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
+## Time Syntax Recommendations
+
+The standard targets specifically _Statistical Datasets_, implying the existence of a Time Dimension (see **ROLE("TIME")** above), also generically known as a Period: _"A reference period is the time period for which statistical results are collected or calculated and to which the data refer"_ by [Eurostat](https://ec.europa.eu/eurostat/statistics-explained/index.php/Glossary:Reference_period)
+
+The Standard cannot enforce a strict syntax for any value in the Dataset. The following are only good-sense or best-practice recommendations about how to choose a sensible syntax for a Time Dimension, which are also currently part of the **PX Format**.
+
+The value of the *ROLE("TIME"), also referred in the INDEXES KEYWORD, can provide implicit information about the **Frequency** of the Dataset when adopting the following (recommended) syntax:
+  * `"TLIST(A1)"` for Annual 
+  * `"TLIST(H1)"` for Half Year
+  * `"TLIST(Q1)"` for Quarterly 
+  * `"TLIST(M1)"` for Monthly
+  * `"TLIST(W1)"` for Weekly
+  * `"TLIST(D1)"` for Daily 
+
+Based on the chosen Frequency, then the codes listed in the DIMENSION`{"IDENTITY"}`("CODES") KEYWORD (where `{"IDENTITY"}` refers to the Time Dimension) can adopt the following (recommended) _Regular Expression_ pattern in order to provide a common and logical way to facilitate the parse and read of time points:
+  * `-?\d+` for Annual where `ROLE("TIME") = "TLIST(A1)";` i.e. `1980` for the year 1980
+  * `-?\d+H[1,2]` for Half Year where `ROLE("TIME") = "TLIST(H1)";`  i.e. `1980H2` for the second half of the year 1980
+  * `-?\d+Q[1,4]` for Quarterly where `ROLE("TIME") = "TLIST(Q1)";`  i.e. `1980Q3` for the third quarter of the year 1980
+  * `-?\d+M(0[1-9]|1[0-2]` for Monthly where `ROLE("TIME") = "TLIST(M1)";` i.e. `1980M01` for the first month (January) of the year 1980
+  * `-?\d+W([0-4][0-9]|5[0-3])`for Weekly where `ROLE("TIME") = "TLIST(W1)";`  i.e. `1980W04` for the fourth week of the year 1980
+  * `-?\d+M(0[1-9]|1[0-2]W([0-4][0-9]|5[0-3])`for Daily where `ROLE("TIME") = "TLIST(W1)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
 
