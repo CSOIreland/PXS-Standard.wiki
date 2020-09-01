@@ -230,7 +230,7 @@ The value of the *ROLE("TIME"), also referred in the INDEXES KEYWORD, can provid
   * `"TLIST(W1)"` for Weekly
   * `"TLIST(D1)"` for Daily 
 
-Based on the chosen Frequency, then the codes listed in the DIMENSION`{"IDENTITY"}`("CODES") KEYWORD (where `{"IDENTITY"}` refers to the Time Dimension) can adopt the following (recommended) _Regular Expression_ pattern in order to provide a common and logical way to facilitate the parse and read of time points:
+Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD` (where `{"IDENTITY"}` refers to the Time Dimension) can adopt the following (recommended) _Regular Expression_ pattern in order to provide a common and logical way to facilitate the parse and read of time points:
   * `-?\d+` for Annual where `ROLE("TIME") = "TLIST(A1)";` i.e. `1980` for the year 1980
   * `-?\d+H[1,2]` for Half Year where `ROLE("TIME") = "TLIST(H1)";`  i.e. `1980H2` for the second half of the year 1980
   * `-?\d+Q[1,4]` for Quarterly where `ROLE("TIME") = "TLIST(Q1)";`  i.e. `1980Q3` for the third quarter of the year 1980
