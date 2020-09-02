@@ -89,7 +89,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: list of all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
-  * Example: `LANGUAGE = ["en", "fi"];`
+  * Example: `LANGUAGES = ["en", "fi"];`
 
 ### TITLE`<"LANGUAGE">`
   * Mandatory: **Yes**
