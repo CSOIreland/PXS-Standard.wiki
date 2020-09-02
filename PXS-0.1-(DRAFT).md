@@ -236,5 +236,5 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
   * `-?\d+Q[1,4]` for Quarterly where `ROLE("TIME") = "TLIST(Q1)";`  i.e. `1980Q3` for the third quarter of the year 1980
   * `-?\d+M(0[1-9]|1[0-2]` for Monthly where `ROLE("TIME") = "TLIST(M1)";` i.e. `1980M01` for the first month (January) of the year 1980
   * `-?\d+W([0-4][0-9]|5[0-3])`for Weekly where `ROLE("TIME") = "TLIST(W1)";`  i.e. `1980W04` for the fourth week of the year 1980
-  * `-?\d+M(0[1-9]|1[0-2]W([0-4][0-9]|5[0-3])`for Daily where `ROLE("TIME") = "TLIST(D1)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
+  * `-?\d+M(0[1-9]|1[0-2]D([0-2][0-9]|3[0-1])`for Daily where `ROLE("TIME") = "TLIST(D1)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
 
