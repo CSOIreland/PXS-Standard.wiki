@@ -47,11 +47,11 @@ i.e. `[1234.56,null,"Hello World"]`.
 
 
 ## KEYWORD Syntax
-`KEYWORD`(s) are oriented to a general Object representation, having (optional) identities `{"IDENTITY"}`, (optional) properties `("PROPERTY")` and (optional) languages `<"LANGUAGE">`. 
+`KEYWORD`(s) are oriented to a general Object representation, having an (optional) identity `{"IDENTITY"}`, (optional) property `("PROPERTY")` and (optional) language `<"LANGUAGE">`. 
 
-* `{"IDENTITY"}`: an identity is represented by a type of `String`. It is enclosed within the _curly-brackets_ `{}` characters, it is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
-* `("PROPERTY")`: a property is represented by a type of `String`. It is enclosed within the _round-brackets_ `()` characters, it is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `{"IDENTITY"}`. 
-* `<"LANGUAGE">`: a language is represented by a type of `String`. It is enclosed within the _less/greater-than_ `<>` characters and it can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `{"IDENTITY"}`: an identity is represented by a type of `String` enclosed within the _curly-brackets_ `{}` characters. It is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
+* `("PROPERTY")`: a property is represented by a type of `String` enclosed within the _round-brackets_ `()` characters. It is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `{"IDENTITY"}`. 
+* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
 
