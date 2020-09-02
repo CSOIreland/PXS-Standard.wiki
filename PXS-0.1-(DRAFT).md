@@ -158,7 +158,7 @@ This entry can be broken down by the following properties:
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
 Each Dimension is identified by setting the `{"IDENTITY"}` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
 These entries can be broken down by the following properties:
-##### DIMENSION`{"IDENTITY}`("NAME")`<"LANGUAGE">`
+##### DIMENSION`{"IDENTITY"}`("NAME")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the name of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("NAME")` applies to every Dimension role.
