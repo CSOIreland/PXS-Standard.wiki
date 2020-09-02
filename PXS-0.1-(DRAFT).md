@@ -186,7 +186,7 @@ These entries can be broken down by the following properties:
 ##### DIMENSION`{"IDENTITY}`("GEO")
   * Mandatory: **No**
   * Type: `String`
-  * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The property `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hencee only one **DIMENSION{"IDENTITY}("GEO")** `KEYWORD` can be specified in the Dataset.
+  * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The property `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hence only one **DIMENSION{"IDENTITY}("GEO")** `KEYWORD` can be specified in the Dataset.
   * Example: `DIMENSION{"C0233R02"}("GEO") = "https://map.repo.ie/counties_2020.json";`
 
 ### DATA
@@ -203,7 +203,7 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
   * Example: `STATUS= ["Seasonally Adjusted", null];`
 
 ### EXTENSION
-This entry can be structured by using any identity, property and language as following:
+This entry can be structured by using any identity, property, language as following:
 ##### EXTENSION`{"IDENTITY"}`
 ##### EXTENSION`{"IDENTITY"}<"LANGUAGE">`
 ##### EXTENSION`{"IDENTITY"}("PROPERTY")`
