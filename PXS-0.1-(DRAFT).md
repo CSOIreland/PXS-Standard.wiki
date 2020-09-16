@@ -1,5 +1,12 @@
 # PXS (Standard) - Version 0.1 `DRAFT`
 
+## Index
+* [Introduction](#Introduction)
+* [General Syntax](#General-Syntax)
+* [KEYWORD Syntax](#KEYWORD-Syntax)
+* [KEYWORD List](#KEYWORD-List)
+* [Time Syntax (recommendations)](#Time-Syntax-recommendation)
+
 ## Introduction
 
 This document is the **DRAFT 0.1** of the **PXS (Standard)**, including general rules and assumptions for layout. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.1.draft.pxs) as a sample.
@@ -65,7 +72,7 @@ i.e. `[1234.56,null,"Hello World"]`.
   * `KEYWORD{"IDENTITY"}("PROPERTY")`: with an identity, a property and language neutral.
   * `KEYWORD{"IDENTITY"}("PROPERTY")<"LANGUAGE">`: with an identity, a property and and language specific.
 
-## KEYWORD(s) List
+## KEYWORD List
 This section provides information about all available `KEYWORD`(s) with their identities , properties and languages where applicable:
 
 ### PXS
