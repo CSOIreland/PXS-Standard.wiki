@@ -220,7 +220,7 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
 Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`(s) as ordering input.
-  * Example: `DATA = [1234, 3456.78];`
+  * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
 
 ### STATUS
   * Mandatory: **No**
