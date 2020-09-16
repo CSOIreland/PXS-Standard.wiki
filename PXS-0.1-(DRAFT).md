@@ -204,7 +204,7 @@ These entries can be broken down by the following properties:
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
-  * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
+  * Example: `DIMENSION{"C0233R01"}("VALUES")<"en"> = ["Ireland", "Finland"];` 
 
 ### DATA
   * Mandatory: **No**
