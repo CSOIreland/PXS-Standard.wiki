@@ -118,41 +118,51 @@ When custom formatting is required, then it is recommended to use the [BBCode](h
   * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
 ### COPYRIGHT`("PROPERTY")`
-This entry can be broken down by the following properties:
+This entry provides information about Copyright and is broken down by the following properties:
+##### COPYRIGHT("CODE")
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: the code or acronym of the entity owning the Copyright of the Dataset.
+  * Example: `COPYRIGHT("CODE") = "CSO";`
 ##### COPYRIGHT("NAME")
-  * Mandatory: **Yes**
+  * Mandatory: **No**
   * Type: `String`
   * Description: the name of the entity owning the Copyright of the Dataset.
-  * Example: `COPYRIGHT("NAME") = "Statistic Finland";`
+  * Example: `COPYRIGHT("NAME") = "Central Statistics Office";`
 ##### COPYRIGHT("HREF")
   * Mandatory: **No**
   * Type: `String`
-  * Description: the **Hypertext REFerence** (i.e. HTTP(s) link) to the Copyright owner.
+  * Description: the **Hypertext REFerence** (i.e. HTTP(s) link) to the entity owning the Copyright.
   * Example: `COPYRIGHT("HREF") = "https://www.stat.fi";`
 
 ### INDEXES
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String`. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"PROPERTY"}** `KEYWORD` associated to.
-  * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", C0233R02"];`
+  * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", "C0233R02", "C0233R03"];`
 
 ### ROLE`("PROPERTY")`
-This entry can be broken down by the following properties:
+This entry define the Role for each Dimension in the Dataset and is broken down by the following properties:
 ##### ROLE("METRIC")
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the Dimensions Code that identifies the statistic/metric in the Dataset. It must be a value from the **INDEXES** `KEYWORD`.
+  * Description: the Dimension Code that identifies the statistic/metric in the Dataset. It must be a value from the **INDEXES** `KEYWORD`.
   * Example: `ROLE("METRIC") = "S01C03";`
 ##### ROLE("TIME")
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the Dimensions Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the [Time Syntax (recommendations)](#Time-Syntax-recommendation) section for more information.
+  * Description: the Dimension Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the [Time Syntax (recommendations)](#Time-Syntax-recommendation) section for more information.
   * Example: `ROLE("TIME") = "TLIST(A1)";`
 ##### ROLE("CLASSIFICATION")
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the Dimensions Codes that identify the classifications in the Dataset. They must be values from the **INDEXES** `KEYWORD`.
-  * Example: `ROLE("CLASSIFICATION") = ["C0233R01", "C0233R02"];`
+  * Example: `ROLE("CLASSIFICATION") = ["C0233R01", "C0233R02", "C0233R03"];`
+##### ROLE("GEO")
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: the Dimension Code among the Classifications that has a geographical role to plot the Dataset on a map in combination with the **GEO** `KEYWORD`. Please note that the Dataset can have multiple geographical Classifications but only one can be marked with the **ROLE("GEO")** `KEYWORD`. 
+  * Example: `ROLE("GEO") = "C0233R03";`
 
 ### DIMENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
@@ -237,4 +247,3 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
   * `-?\d+M(0[1-9]|1[0-2]` for Monthly where `ROLE("TIME") = "TLIST(M1)";` i.e. `1980M01` for the first month (January) of the year 1980
   * `-?\d+W([0-4][0-9]|5[0-3])`for Weekly where `ROLE("TIME") = "TLIST(W1)";`  i.e. `1980W04` for the fourth week of the year 1980
   * `-?\d+M(0[1-9]|1[0-2]D([0-2][0-9]|3[0-1])`for Daily where `ROLE("TIME") = "TLIST(D1)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
-
