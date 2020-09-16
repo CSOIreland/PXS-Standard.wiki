@@ -173,7 +173,7 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
 ### OFFICIAL
   * Mandatory: **No**
   * Type: `Boolean`
-  * Description: the binary indicator marking the Dataset as Official/Unofficial statistics. The definition of Official is not set and can be shaped accordingly to different business situations, especially in relation to the Dataset ownership informed in the **COPYRIGHT** `KEYWORD`.
+  * Description: the binary indicator marking the Dataset as Official/Unofficial statistics. The definition of Official is not set and it is recommend to describe the context in the **NOTE** `KEYWORD`.
   * Example: `OFFICIAL = true;`
 
 ### DIMENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
