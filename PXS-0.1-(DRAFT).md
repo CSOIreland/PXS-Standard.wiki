@@ -188,12 +188,12 @@ These entries can be broken down by the following properties:
 ##### DIMENSION`{"IDENTITY"}`("UNITS")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the units of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNITS")` applies only to the Dimension having metric/statistic role.
+  * Description: the units of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
   * Example: `DIMENSION{"S01C03"}("UNITS")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`{"IDENTITY"}`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
-  * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having metric/statistic role.
+  * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
   * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`{"IDENTITY"}`("CODES")
   * Mandatory: **Yes**
