@@ -49,8 +49,9 @@ i.e. `[1234.56,null,"Hello World"]`.
   * _equal_ `=` 
   * _coma_ `,` 
   * _semi-colon_ `;` 
-  * _round-brackets_ `()`
   * _curly-brackets_ `{}` 
+  * _square-brackets_ `[]` 
+  * _round-brackets_ `()`
   * _less/greater-than_ `<>`
 
 
