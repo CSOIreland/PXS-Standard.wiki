@@ -6,12 +6,13 @@ This document is the **DRAFT 0.1** of the **PXS (Standard)**, including general 
 
 The main scope of this version is to provide the following features:
 * Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
-* Utilize a `text/plain` file type as digital support
+* Use a `text/plain` file type as digital support
 * Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
 * Describe the Dataset to a _human user_ in a reasonably user-friendly way
-* Describe the Dataset to a _machine_ in a standardized and easy-to-parse way, like using _Regular Expressions_ 
+* Describe the Dataset to a _machine_ in a standard and easy-to-parse way, like using _Regular Expressions_ 
 * Enable the unambiguous exchange of the Dataset across different systems
 * Enable the unambiguous dissemination of the Dataset to the general public
+* Allow flexibility to fit different business requirements
 
 **N.B.** The PXS (Standard) breaks any backward compatibility with existing PX Format.
 
