@@ -161,8 +161,20 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
 ##### ROLE("GEO")
   * Mandatory: **No**
   * Type: `String`
-  * Description: the Dimension Code among the Classifications that has a geographical role to plot the Dataset on a map in combination with the **GEO** `KEYWORD`. Please note that the Dataset can have multiple geographical Classifications but only one can be marked with the **ROLE("GEO")** `KEYWORD`. 
+  * Description: the Dimension Code among the Classifications that has a Geo (geographical) role to plot the Dataset on a map in combination with the **GEO** `KEYWORD`. It must be a value from the **INDEXES** `KEYWORD`. **N.B.** The Dataset can have multiple geographical Classifications but only one can be marked with the **ROLE("GEO")** `KEYWORD` for plotting the Dataset over a map.
   * Example: `ROLE("GEO") = "C0233R03";`
+
+### GEO
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: the Geo (geographical) reference of the Classification specified in the **ROLE("GEO")** `KEYWORD` in the Dataset. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer in order to plot the Dataset over a map. It is recommended to use a [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) reference for standardisation. 
+  * Example: `GEO = "https://map.repo.ie/counties_2020.json";`
+
+### OFFICIAL
+  * Mandatory: **No**
+  * Type: `Boolean`
+  * Description: the binary indicator marking the Dataset as Official/Unofficial statistics. The definition of Official is not set and can be shaped accordingly to different business situations, especially in relation to the Dataset ownership informed in the **COPYRIGHT** `KEYWORD`.
+  * Example: `OFFICIAL = true;`
 
 ### DIMENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
@@ -193,11 +205,6 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES") = ["Ireland", "Finland"];` 
-##### DIMENSION`{"IDENTITY}`("GEO")
-  * Mandatory: **No**
-  * Type: `String`
-  * Description: the Geographical reference associated to the Dataset, if any. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer. Where possible, it is recommended to link [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) (or derived extensions, such as [TopoJSON](https://github.com/topojson/topojson)) resources. The property `("GEO")` applies only to the Dimension having the classification role. **N.B.** Only one geographical reference can exists per each Dataset, hence only one **DIMENSION{"IDENTITY}("GEO")** `KEYWORD` can be specified in the Dataset.
-  * Example: `DIMENSION{"C0233R02"}("GEO") = "https://map.repo.ie/counties_2020.json";`
 
 ### DATA
   * Mandatory: **No**
@@ -220,7 +227,7 @@ This entry can be structured by using any identity, property, language as follow
 ##### EXTENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
-  * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The identities and properties are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfill custom business requirements but they will not be generally available under the **PXS (Standard)**.
+  * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The identities and properties are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfil custom business requirements but they will not be generally available under the **PXS (Standard)**.
   * Examples: 
     - `EXTENSION("OFFICIAL") = true;` 
     - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
