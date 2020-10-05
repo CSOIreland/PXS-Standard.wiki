@@ -248,7 +248,7 @@ The standard targets specifically _Statistical Datasets_, implying the existence
 
 The Standard cannot enforce a strict syntax for any value in the Dataset. The following are only good-sense or best-practice recommendations about how to choose a sensible syntax for a Time Dimension, which are also currently part of the **PX Format**.
 
-The value of the *ROLE("TIME"), also referred in the INDEXES KEYWORD, can provide implicit information about the **Frequency** of the Dataset when adopting the following (recommended) syntax:
+The value of the **ROLE("TIME")**, also referred in the INDEXES KEYWORD, can provide implicit information about the **Frequency** of the Dataset when adopting the following (recommended) syntax:
   * `"TLIST(A1)"` for Annual 
   * `"TLIST(H1)"` for Half Year
   * `"TLIST(Q1)"` for Quarterly 
