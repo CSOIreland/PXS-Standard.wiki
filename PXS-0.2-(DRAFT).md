@@ -12,7 +12,8 @@
 
 This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from (Statistics Finland)[https://www.stat.fi/index_en.html] and posting queries open to discussion. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
 
-Inputs from **Statistic Finland** are highlighted as **`[Stat.fi]`**
+Comments by the **Statistic Finland** are highlighted as **`[Stat.fi]`**
+Comments by the **CSO Ireland** are highlighted as **`[CSO.ie]`**
 
 
 ## Main Scope
@@ -231,10 +232,19 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
 Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`(s) as ordering input.
-  * Recommnedations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`.
+  * Recommendations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`. To improve the human readability of the `DATA` (i.e. eyeball search) it is recommended to divide the `DATA` in multiple rows, following a 2-dimensional representation (i.e. CSV-like style)
   * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
+
+  * **`[Stat.fi]`**: `DATA` divided into multiple rows for eyeball search as a recommendation
+
+  * **`[Stat.fi]`**: `DATA` arranged according to the Ravel or Row-Major-Order.
+  * **`[CSO.ie]`**: Agreed to the Row-Major-Order.
+
   * **`[Stat.fi]`**: `DATA` always at the end of the file
   * **`[CSO.ie]`**: While we understand how having the `DATA` at the end of the file could improve the readability, we do not believe that the positioning of any `KEYWORD` should be relevant and neither enforceable. We are suggesting this feedback as a recommendation instead.
+
+  * **`[Stat.fi]`**: `DATA` as a space separated list of values
+  * **`[CSO.ie]`**: Values must be always stick to the `Scalar Types` or `Structured Types` proposed in the standard. There cannot be 2 conflicting ways for defining an `Array` of values.
 
 ### STATUS
   * Mandatory: **No**
