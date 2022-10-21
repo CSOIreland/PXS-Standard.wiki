@@ -160,7 +160,7 @@ This entry provides information about Copyright and is broken down by the follow
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of the Dimensions Codes described in the Dataset. Each value in the array is of type `String`. The physical order of the dimensions in the array is very important as it determines the sorting of the values under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. All values must have a **ROLE{"PROPERTY"}** `KEYWORD` associated to.
-  * Example: `INDEXES= ["S01C03", "TLIST(A1)", "C0233R01", "C0233R02", "C0233R03"];`
+  * Example: `INDEXES= ["S01C03", "TIME(A)", "C0233R01", "C0233R02", "C0233R03"];`
 
 ### ROLE`("PROPERTY")`
 This entry define the Role for each Dimension in the Dataset and is broken down by the following properties:
@@ -173,7 +173,7 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the Dimension Code that identifies the time in the Dataset. It must be a value from the **INDEXES** `KEYWORD`. Please see the [Time Syntax (recommendations)](#Time-Syntax-recommendation) section for more information.
-  * Example: `ROLE("TIME") = "TLIST(A1)";`
+  * Example: `ROLE("TIME") = "TIME(A)";`
 ##### ROLE("CLASSIFICATION")
   * Mandatory: **Yes**
   * Type: `Array`
@@ -205,7 +205,7 @@ These entries can be broken down by the following properties:
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the name of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("NAME")` applies to every Dimension role.
-  * Example: `DIMENSION{"TLIST(A1)"}("NAME")<"en"> = "Census Years";`
+  * Example: `DIMENSION{"TIME(A)"}("NAME")<"en"> = "Census Years";`
 ##### DIMENSION`{"IDENTITY"}`("UNITS")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
@@ -273,17 +273,24 @@ The standard targets specifically _Statistical Datasets_, implying the existence
 The Standard cannot enforce a strict syntax for any value in the Dataset. The following are only good-sense or best-practice recommendations about how to choose a sensible syntax for a Time Dimension, which are also currently part of the **PX Format**.
 
 The value of the **ROLE("TIME")**, also referred in the INDEXES KEYWORD, can provide implicit information about the **Frequency** of the Dataset when adopting the following (recommended) syntax:
-  * `"TLIST(A1)"` for Annual 
-  * `"TLIST(H1)"` for Half Year
-  * `"TLIST(Q1)"` for Quarterly 
-  * `"TLIST(M1)"` for Monthly
-  * `"TLIST(W1)"` for Weekly
-  * `"TLIST(D1)"` for Daily 
+  * `"TIME(A)"` for Annual 
+  * `"TIME(T)"` for Triannual
+  * `"TIME(H)"` for Half Year
+  * `"TIME(Q)"` for Quarterly 
+  * `"TIME(M)"` for Monthly
+  * `"TIME(W)"` for Weekly
+  * `"TIME(D)"` for Daily 
+  * `"TIME(S)"` for Scattered
 
 Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD` (where `{"IDENTITY"}` refers to the Time Dimension) can adopt the following (recommended) _Regular Expression_ pattern in order to provide a common and logical way to facilitate the parse and read of time points:
-  * `-?\d+` for Annual where `ROLE("TIME") = "TLIST(A1)";` i.e. `1980` for the year 1980
-  * `-?\d+H[1,2]` for Half Year where `ROLE("TIME") = "TLIST(H1)";`  i.e. `1980H2` for the second half of the year 1980
-  * `-?\d+Q[1,4]` for Quarterly where `ROLE("TIME") = "TLIST(Q1)";`  i.e. `1980Q3` for the third quarter of the year 1980
-  * `-?\d+M(0[1-9]|1[0-2]` for Monthly where `ROLE("TIME") = "TLIST(M1)";` i.e. `1980M01` for the first month (January) of the year 1980
-  * `-?\d+W([0-4][0-9]|5[0-3])`for Weekly where `ROLE("TIME") = "TLIST(W1)";`  i.e. `1980W04` for the fourth week of the year 1980
-  * `-?\d+M(0[1-9]|1[0-2]D([0-2][0-9]|3[0-1])`for Daily where `ROLE("TIME") = "TLIST(D1)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
+  * `-?\d+` for Annual where `ROLE("TIME") = "TIME(A)";` i.e. `1980` for the year 1980
+  * `-?\d+T[1,2,3]` for Triannual where `ROLE("TIME") = "TIME(T)";`  i.e. `1980T3` for the third release of the year 1980
+  * `-?\d+H[1,2]` for Half Year where `ROLE("TIME") = "TIME(H)";`  i.e. `1980H2` for the second half of the year 1980
+  * `-?\d+Q[1,4]` for Quarterly where `ROLE("TIME") = "TIME(Q)";`  i.e. `1980Q3` for the third quarter of the year 1980
+  * `-?\d+M(0[1-9]|1[0-2]` for Monthly where `ROLE("TIME") = "TIME(M)";` i.e. `1980M01` for the first month (January) of the year 1980
+  * `-?\d+W([0-4][0-9]|5[0-3])`for Weekly where `ROLE("TIME") = "TIME(W)";`  i.e. `1980W04` for the fourth week of the year 1980
+  * `-?\d+M(0[1-9]|1[0-2]D([0-2][0-9]|3[0-1])`for Daily where `ROLE("TIME") = "TIME(D)";` i.e. `1980M01D09` for the 9th day of the first month (January) of the year 1980
+  * Scattered time points can be a mix of any above, where `ROLE("TIME") = "TIME(S)";`
+
+  * **`[Stat.fi]`**: Move from old relic syntax `TLIST(X1)` to `TIME(X)`. Include Triannual time `TIME(T)` and scattered time `TIME(S)`. 
+  * **`[CSO.ie]`**: Agreed. 
