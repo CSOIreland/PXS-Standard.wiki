@@ -7,7 +7,7 @@
 * [KEYWORD Syntax](#KEYWORD-Syntax)
 * [KEYWORD List](#KEYWORD-List)
 * [Time Syntax (recommendations)](#Time-Syntax-recommendation)
-* [Open Topics](#Open Topics)
+* [Open Topics](#Open-Topics)
 
 ## Introduction
 
