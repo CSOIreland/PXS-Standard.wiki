@@ -66,7 +66,7 @@ i.e. `[1234.56,null,"Hello World"]`.
 
 * `{"IDENTITY"}`: an identity is represented by a type of `String` enclosed within the _curly-brackets_ `{}` characters. It is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
 * `("PROPERTY")`: a property is represented by a type of `String` enclosed within the _round-brackets_ `()` characters. It is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `{"IDENTITY"}`. 
-* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
+* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) with reference to a value from the **LANGUAGES** `KEYWORD`. Please refer to the keyword [LANGUAGES](#LANGUAGES) for more details. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
 * Every unique possible combinations of `KEYWORD`, `{"IDENTITY"}`, `("PROPERTY")`, `<"LANGUAGE">` can be expressed only once in the entire document. Duplicate combinations (overriding) are not allowed because `KEYWORD`s are unsorted in the document.
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
@@ -103,8 +103,12 @@ This section provides information about all available `KEYWORD`(s) with their id
 ### LANGUAGES
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: list of all available languages in the document. The records in the array are of type `String` using the [2-Digit ISO 639-1 Language Code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). At least one language must be provided.
+  * Description: list of all available languages in the document. At least one language must be provided. 
+  * Recommendations: Consider using the [2-Digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), [3-Digit ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes), [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language codes as best practice.
   * Example: `LANGUAGES = ["en", "fi"];`
+  * Example: `LANGUAGES = ["en-UK", "fi-FI"];`
+  * Example: `LANGUAGES = ["en-Latn-UK", "fi-Latn-FI"];`
+  * **`[Stat.Fi]`**: recommendation for language codes extended to include **IETF BCP-47** (aka Windows Locales) to support local variants such as `bs-Cyrl-BA`
 
 ### TITLE`<"LANGUAGE">`
   * Mandatory: **Yes**
@@ -116,8 +120,9 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
-  * Recommendations: When custom formatting is required, consider using the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web. `[**Stat.fi**: limit BBCode to a recommendation]`
+  * Recommendations: When custom formatting is required, consider using the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web. Any logic on how to visualize the content can be delegate to the application layer (i.e. displaying a HREF as a clickable link)
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
+  * **`[Stat.fi]`**: refer to BBCode as a recommendation only. 
 
 ### UPDATED
   * Mandatory: **No**
@@ -226,7 +231,10 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
 Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`(s) as ordering input.
+  * Recommnedations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`.
   * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
+  * **`[Stat.fi]`**: `DATA` always at the end of the file
+  * **`[CSO.ie]`**: While we understand how having the `DATA` at the end of the file could improve the readability, we do not believe that the positioning of any `KEYWORD` should be relevant and neither enforceable. We are suggesting this feedback as a recommendation instead.
 
 ### STATUS
   * Mandatory: **No**
