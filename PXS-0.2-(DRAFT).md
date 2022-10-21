@@ -111,6 +111,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Example: `LANGUAGES = ["en", "fi"];`
   * Example: `LANGUAGES = ["en-UK", "fi-FI"];`
   * Example: `LANGUAGES = ["en-Latn-UK", "fi-Latn-FI"];`
+
   * **`[Stat.Fi]`**: recommendation for language codes extended to include **IETF BCP-47** (aka Windows Locales) to support local variants such as `bs-Cyrl-BA`
 
 ### TITLE`<"LANGUAGE">`
