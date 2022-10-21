@@ -315,8 +315,6 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
 ## Open Topics
 
 1. **`[Stat.fi]`**: maximum length of inputs/values. **`[CSO.ie]`**: happy to discuss
-
 2. **`[Stat.fi]`**: Title Vs Auto Generated Title. **`[CSO.ie]`**: We believe the Auto Generate Title is irrelevant, because can be self-derived. Also, it cannot be auto-generated in a multi-language table, because there are missing grammar rules on how to concatenate the text-based information.
-
 3.**`[Stat.fi]`**: create an ACCURACY property to mark the number of decimal places to show and round accordingly. **`[CSO.ie]`**: Understood… currently we do not have such distinction, but we see the need, perhaps as an optional property. We cannot think of a way to standardize the type of rounding as they do not follow a standard convention… like the “Banker’s rounding” used in our National Accounts. Ideas? We are open to discussion.
 
