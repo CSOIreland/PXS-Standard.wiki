@@ -265,7 +265,7 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
 ### STATUS`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `Array`
-  * Description: the list of meta-information against each data value, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s). This `KEYWORD` is optional and irrelevant when generating a PXS document containing meta-data information only.
+  * Description: the list of meta-information against each data value, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s). 
   * Example: `STATUS= [null, true, null, "Seasonally Adjusted"];`
   * Example: `STATUS= [1:true, 3:"Seasonally Adjusted"];`
 
