@@ -124,7 +124,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
-  * **`[Stat.fi]`**: refer to BBCode as a recommendation only. 
+  * **`[Stat.fi]`**: refer to BBCode as a recommendation. 
 
 ### UPDATED
   * Mandatory: **No**
@@ -241,11 +241,10 @@ These entries can be broken down by the following properties:
   * Mandatory: **No**
   * Type: `String`
   * Description: it identify the item among the DIMENSION`{"IDENTITY"}`("CODES") intended for elimination. Elimination can lead to several use-cases:
-    * > Identify the item intended for aggregation purpose
-    * > Identify the item that does not belong to the relative classification 
-    * > Identify the item that must be suppressed for calculation.
+    * Identify the item intended for aggregation purpose
+    * Identify the item that does not belong to the relative classification 
+    * Identify the item that must be suppressed for calculation.
   * Example: `DIMENSION{"C0233R01"}("ELIMINATION") = "total";
-
   * **`[Stat.fi]`**: create an ACCURACY property to mark the number of decimal places to show and round accordingly.
   * **`[CSO.ie]`**: Understood… currently we do not have such distinction, but we see the need, perhaps as an optional property. We cannot think of a way to standardize the type of rounding as they do not follow a standard convention… like the “Banker’s rounding” used in our National Accounts. Ideas? We are open to discussion.
 
@@ -256,12 +255,9 @@ These entries can be broken down by the following properties:
 Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`(s) as ordering input.
   * Recommendations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`. To improve the human readability of the `DATA` (i.e. eyeball search) it is recommended to divide the `DATA` in multiple rows, following a 2-dimensional representation (i.e. CSV-like style)
   * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
-
   * **`[Stat.fi]`**: `DATA` divided into multiple rows for eyeball search as a recommendation
-
   * **`[Stat.fi]`**: `DATA` arranged according to the Ravel or Row-Major-Order.
   * **`[CSO.ie]`**: Agreed to the Row-Major-Order.
-
   * **`[Stat.fi]`**: `DATA` always at the end of the file
   * **`[CSO.ie]`**: While we understand how having the `DATA` at the end of the file could improve the readability, we do not believe that the positioning of any `KEYWORD` should be relevant and neither enforceable. We are suggesting this feedback as a recommendation instead.
 
