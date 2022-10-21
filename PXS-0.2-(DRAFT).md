@@ -220,12 +220,20 @@ These entries can be broken down by the following properties:
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Codes described in the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
-  * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi"];` 
+  * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi", "total"];` 
 ##### DIMENSION`{"IDENTITY"}`("VALUES")`<"en">`
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
-  * Example: `DIMENSION{"C0233R01"}("VALUES")<"en"> = ["Ireland", "Finland"];` 
+  * Example: `DIMENSION{"C0233R01"}("VALUES")<"en"> = ["Ireland", "Finland", "Total"];` 
+##### DIMENSION`{"IDENTITY"}`("ELIMINATION")
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: it identify the item among the DIMENSION`{"IDENTITY"}`("CODES") intended for elimination. Elimination can lead to several use-cases:
+    * > Identify the item intended for aggregation purpose
+    * > Identify the item that does not belong to the relative classification 
+    * > Identify the item that must be suppressed for calculation.
+  * Example: `DIMENSION{"C0233R01"}("ELIMINATION") = "total";
 
 ### DATA
   * Mandatory: **No**
@@ -294,3 +302,5 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
 
   * **`[Stat.fi]`**: Move from old relic syntax `TLIST(X1)` to `TIME(X)`. Include Triannual time `TIME(T)` and scattered time `TIME(S)`. 
   * **`[CSO.ie]`**: Agreed. 
+
+
