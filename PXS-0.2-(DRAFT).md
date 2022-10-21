@@ -2,6 +2,7 @@
 
 ## Index
 * [Introduction](#Introduction)
+* [Main Scope](#Main-Scope)
 * [General Syntax](#General-Syntax)
 * [KEYWORD Syntax](#KEYWORD-Syntax)
 * [KEYWORD List](#KEYWORD-List)
@@ -9,17 +10,22 @@
 
 ## Introduction
 
-This document is the **DRAFT 0.2** of the **PXS (Standard)**, including general rules and assumptions for layout. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
+This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from (Statistics Finland)[https://www.stat.fi/index_en.html] and posting queries open to discussion. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
+
+Inputs from **Statistic Finland** are highlighted as **`[Stat.fi]`**
+
+
+## Main Scope
 
 The main scope of this version is to provide the following features:
-* Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
-* Use a `text/plain` file type as digital support
-* Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
-* Describe the Dataset to a _human user_ in a reasonably user-friendly way
-* Describe the Dataset to a _machine_ in a standard and easy-to-parse way, like using _Regular Expressions_ 
-* Enable the unambiguous exchange of the Dataset across different systems
-* Enable the unambiguous dissemination of the Dataset to the general public
-* Allow flexibility to fit different business requirements
+1. Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
+2. Use a `text/plain` file type as digital support
+3. Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
+4. Describe the Dataset to a _human user_ in a reasonably user-friendly way
+5. Describe the Dataset to a _machine_ in a standard and easy-to-parse way, like using _Regular Expressions_ 
+6. Enable the unambiguous exchange of the Dataset across different systems
+7. Enable the unambiguous dissemination of the Dataset to the general public
+8. Allow flexibility to fit different business requirements
 
 **N.B.** The PXS (Standard) breaks any backward compatibility with existing PX Format.
 
@@ -110,7 +116,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
-When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web.
+  * Recommendations: When custom formatting is required, consider using the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web. `[**Stat.fi**: limit BBCode to a recommendation]`
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
 
 ### UPDATED
