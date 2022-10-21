@@ -43,7 +43,7 @@ This section illustrates the general set of rules defining the structured statem
 * The _back-slash_ `\` character is the escape character for the _double-quote_ `"` character
 * The _dot_ `.` character is the decimal separator symbol for numbers in accordance with the majority of coding-languages i.e. _Java_, _JavaScript_, _C#_ etc...
 * _Scalar_ value types:
-  * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`  
+  * `String`: enclosed within _double-quote_ `"` characters. i.e. `"Hello World"` or `"This is an \"escaped\" word"`. When custom formatting is required, it is recommended using the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web. Any logic on how to visualize the content can be delegated to the application layer (i.e. displaying a HREF as a clickable link)
   * `Date`: enclosed within _double-quote_ `"` characters and using the pattern `yyyy-mm-ddThh:mm.ss.sssZ` in accordance with the [Standard ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) i.e. `"2020-08-20T13:54.143"`
   * `Number`: NOT enclosed within any characters. i.e. `1234` or `1234.56` 
   * `Boolean`: NOT enclosed within any characters. i.e. `true` or `false` 
@@ -121,7 +121,6 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
-  * Recommendations: When custom formatting is required, consider using the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web. Any logic on how to visualize the content can be delegate to the application layer (i.e. displaying a HREF as a clickable link)
   * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
   * **`[Stat.fi]`**: refer to BBCode as a recommendation only. 
 
@@ -134,8 +133,7 @@ This section provides information about all available `KEYWORD`(s) with their id
 ### NOTE`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`
-  * Description: additional text-based information about the Dataset, language specific. 
-When custom formatting is required, then it is recommended to use the [BBCode](https://en.wikipedia.org/wiki/BBCode) syntax rather than [HTML](https://en.wikipedia.org/wiki/HTML) in order to avoid security issues after parsing, embedding and visualizing the document over the Web
+  * Description: additional text-based information about the Dataset, language specific.
   * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
 ### COPYRIGHT`("PROPERTY")`
@@ -211,6 +209,11 @@ These entries can be broken down by the following properties:
   * Type: `String`
   * Description: the units of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
   * Example: `DIMENSION{"S01C03"}("UNITS")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+##### DIMENSION`{"IDENTITY"}`("COMMENT")`<"LANGUAGE">`
+  * Mandatory: **No**
+  * Type: `String`
+  * Description: additional text-based information about the Dimension, language specific.
+  * Example: `DIMENSION{"S01C03"}("COMMENT") = "List of currencies";`
 ##### DIMENSION`{"IDENTITY"}`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
@@ -226,6 +229,12 @@ These entries can be broken down by the following properties:
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES")<"en"> = ["Ireland", "Finland", "Total"];` 
+##### DIMENSION`{"IDENTITY"}`("OBSERVATIONS")`<"LANGUAGE">`
+  * Mandatory: **No**
+  * Type: `Array`
+  * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION{"IDENTITY"}("CODES")`.
+  * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [null, "Republic of Finland since 1944"];`
+  * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [1:"Republic of Finland since 1944"];`
 ##### DIMENSION`{"IDENTITY"}`("ELIMINATION")
   * Mandatory: **No**
   * Type: `String`
@@ -234,6 +243,9 @@ These entries can be broken down by the following properties:
     * > Identify the item that does not belong to the relative classification 
     * > Identify the item that must be suppressed for calculation.
   * Example: `DIMENSION{"C0233R01"}("ELIMINATION") = "total";
+
+  * **`[Stat.fi]`**: create an ACCURACY property to mark the number of decimal places to show and round accordingly.
+  * **`[CSO.ie]`**: Understood… currently we do not have such distinction, but we see the need, perhaps as an optional property. We cannot think of a way to standardize the type of rounding as they do not follow a standard convention… like the “Banker’s rounding” used in our National Accounts. Ideas? We are open to discussion.
 
 ### DATA
   * Mandatory: **No**
@@ -254,11 +266,12 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
   * **`[Stat.fi]`**: `DATA` as a space separated list of values
   * **`[CSO.ie]`**: Values must be always stick to the `Scalar Types` or `Structured Types` proposed in the standard. There cannot be 2 conflicting ways for defining an `Array` of values.
 
-### STATUS
+### STATUS`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `Array`
-  * Description: the list of meta-observations against each data value. This `KEYWORD` is optional and omitted when generating a PXS document containing meta-data information only. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s).
-  * Example: `STATUS= ["Seasonally Adjusted", null];`
+  * Description: the list of meta-observations against each data value, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s). This `KEYWORD` is optional and irrelevant when generating a PXS document containing meta-data information only.
+  * Example: `STATUS= [null, true, null, "Seasonally Adjusted"];`
+  * Example: `STATUS= [1:true, 3:"Seasonally Adjusted"];`
 
 ### EXTENSION
 This entry can be structured by using any identity, property, language as following:
