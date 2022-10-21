@@ -7,6 +7,7 @@
 * [KEYWORD Syntax](#KEYWORD-Syntax)
 * [KEYWORD List](#KEYWORD-List)
 * [Time Syntax (recommendations)](#Time-Syntax-recommendation)
+* [Open Topics](#Open Topics)
 
 ## Introduction
 
@@ -316,4 +317,13 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
   * **`[Stat.fi]`**: Move from old relic syntax `TLIST(X1)` to `TIME(X)`. Include Triannual time `TIME(T)` and scattered time `TIME(S)`. 
   * **`[CSO.ie]`**: Agreed. 
 
+## Open Topics
+
+1. 
+**`[Stat.fi]`**: maximum length of inputs/values
+**`[CSO.ie]`**: happy to discuss
+
+2. 
+**`[Stat.fi]`**: Title Vs Auto Generated Title
+**`[CSO.ie]`**: We believe the Auto Generate Title is irrelevant, because can be self-derived. Also, it cannot be auto-generated in a multi-language table, because there are missing grammar rules on how to concatenate the text-based information.
 
