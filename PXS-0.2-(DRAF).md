@@ -1,4 +1,4 @@
-# PXS (Standard) - Version 0.2 `WIP`
+# PXS (Standard) - Version 0.2 `DRAFT`
 
 ## Index
 * [Introduction](#Introduction)
@@ -9,7 +9,7 @@
 
 ## Introduction
 
-This document is the work in progress **DRAFT 0.2** of the **PXS (Standard)**, including general rules and assumptions for layout. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
+This document is the **DRAFT 0.2** of the **PXS (Standard)**, including general rules and assumptions for layout. Please refer to the file [0.1.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
 
 The main scope of this version is to provide the following features:
 * Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
