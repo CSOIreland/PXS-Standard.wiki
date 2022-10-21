@@ -89,11 +89,11 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Description: the version of the **PXS (Standard)** used within the document, in order to validate and parse the document against a specific standard/version.
   * Example: `PXS = "0.1";`
 
-### HREF
+### LINK
   * Mandatory: **No**
   * Type: `String`
   * Description: the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the specific PXS document.
-  * Example: `HREF = "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
+  * Example: `LINK= "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
 
 ### MATRIX
   * Mandatory: **Yes**
@@ -148,11 +148,11 @@ This entry provides information about Copyright and is broken down by the follow
   * Type: `String`
   * Description: the name of the entity owning the Copyright of the Dataset.
   * Example: `COPYRIGHT("NAME") = "Central Statistics Office";`
-##### COPYRIGHT("HREF")
+##### COPYRIGHT("LINK")
   * Mandatory: **No**
   * Type: `String`
   * Description: the **Hypertext REFerence** (i.e. HTTP(s) link) to the entity owning the Copyright.
-  * Example: `COPYRIGHT("HREF") = "https://www.stat.fi";`
+  * Example: `COPYRIGHT("LINK") = "https://www.stat.fi";`
 
 ### INDEXES
   * Mandatory: **Yes**
@@ -183,11 +183,11 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
   * Description: the Dimension Code among the Classifications that has a Geo (geographical) role to plot the Dataset on a map in combination with the **GEO** `KEYWORD`. It must be a value from the **INDEXES** `KEYWORD`. **N.B.** The Dataset can have multiple geographical Classifications but only one can be marked with the **ROLE("GEO")** `KEYWORD` for plotting the Dataset over a map.
   * Example: `ROLE("GEO") = "C0233R03";`
 
-### GEO
+### GEOLINK
   * Mandatory: **No**
   * Type: `String`
   * Description: the Geo (geographical) reference of the Classification specified in the **ROLE("GEO")** `KEYWORD` in the Dataset. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer in order to plot the Dataset over a map. It is recommended to use a [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) reference for standardisation. 
-  * Example: `GEO = "https://map.repo.ie/counties_2020.json";`
+  * Example: `GEOLINK= "https://map.repo.ie/counties_2020.json";`
 
 ### OFFICIAL
   * Mandatory: **No**
@@ -285,7 +285,7 @@ This entry can be structured by using any identity, property, language as follow
   * Examples: 
     - `EXTENSION("OFFICIAL") = true;` 
     - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
-    - `EXTENSION{"METHODOLOGY"}("HREF") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
+    - `EXTENSION{"METHODOLOGY"}("LINK") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
 ## Time Syntax (recommendation)
 
