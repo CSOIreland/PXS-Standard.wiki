@@ -229,12 +229,12 @@ These entries can be broken down by the following properties:
 ##### DIMENSION`("IDENTITY")`{"VALUES"}`["en"]`
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Variable Values described the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION("IDENTITY")("CODES")** `KEYWORD`.
+  * Description: the list of Variable Values described the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION`("IDENTITY")`{"CODES"}** `KEYWORD`.
   * Example: `DIMENSION("C0233R01"){"VALUES"}["en"]= ["Ireland", "Finland", "Total"];` 
 ##### DIMENSION`("IDENTITY")`{"OBSERVATIONS"}`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `Array`
-  * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION("IDENTITY")("CODES")`.
+  * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DIMENSION`("IDENTITY")`{"CODES"}**.
   * Example: `DIMENSION("S01C03"){"OBSERVATIONS"}= [null, "Republic of Finland since 1944"];`
   * Example: `DIMENSION("S01C03"){"OBSERVATIONS"} = [1:"Republic of Finland since 1944"];`
 ##### DIMENSION`("IDENTITY")`{"ELIMINATION"}
