@@ -76,7 +76,7 @@ i.e. `[1234.56,null,"Hello World"]`.
   * `KEYWORD`: with  no identity, no property and language neutral.
   * `KEYWORD["LANGUAGE"]`: with no identity, no property and language specific.
   * `KEYWORD{"PROPERTY"}`: with  no identity, a property and language neutral.
-  * `KEYWORD({"PROPERTY"}["LANGUAGE"]`: with  no identity, a property and language specific.
+  * `KEYWORD{"PROPERTY"}["LANGUAGE"]`: with  no identity, a property and language specific.
   * `KEYWORD("IDENTITY")`: with a identity, no property and language neutral.
   * `KEYWORD("IDENTITY")[LANGUAGE"]`: with an identity, no property and language specific.
   * `KEYWORD("IDENTITY"){"PROPERTY"}`: with an identity, a property and language neutral.
@@ -89,7 +89,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the version of the **PXS (Standard)** used within the document, in order to validate and parse the document against a specific standard/version.
-  * Example: `PXS = "0.1";`
+  * Example: `PXS = "0.2";`
 
 ### LINK
   * Mandatory: **No**
@@ -205,17 +205,17 @@ These entries can be broken down by the following properties:
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the name of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `{"NAME"}` applies to every Dimension role.
-  * Example: `DIMENSION{"TIME(A)"}{"NAME"}["en"] = "Census Years";`
+  * Example: `DIMENSION("TIME(A)"){"NAME"}["en"] = "Census Years";`
 ##### DIMENSION`("IDENTITY")`{"UNITS"}`["LANGUAGE"]`
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the units of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METR[IC")** `KEYWORD`.
-  * Example: `DIMENSION{"S01C03"}"UNITS"}"en"] = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+  * Example: `DIMENSION("S01C03"){"UNITS"}["en"] = "Euro";` having also `ROLE("METRIC") = "S01C03";`
 ##### DIMENSION`("IDENTITY")`{"COMMENT"}`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dimension, language specific.
-  * Example: `DIMENSION{"S01C03"}{"COMMENT"} = "List of currencies";`
+  * Example: `DIMENSION("S01C03"){"COMMENT"} = "List of currencies";`
 ##### DIMENSION`("IDENTITY")`{"PRECISION"}
   * Mandatory: **Yes**
   * Type: `Number`
@@ -225,18 +225,18 @@ These entries can be broken down by the following properties:
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Codes described in the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
-  * Example: `DIMENSION{"C0233R01"}{"CODES"} = ["ie", "fi", "total"];` 
+  * Example: `DIMENSION("C0233R01"){"CODES"} = ["ie", "fi", "total"];` 
 ##### DIMENSION`("IDENTITY")`{"VALUES"}`["en"]`
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION("IDENTITY")("CODES")** `KEYWORD`.
-  * Example: `DIMENSION{"C0233R01"}("VALUES")["en"]= ["Ireland", "Finland", "Total"];` 
+  * Example: `DIMENSION("C0233R01"){"VALUES"}["en"]= ["Ireland", "Finland", "Total"];` 
 ##### DIMENSION`("IDENTITY")`{"OBSERVATIONS"}`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `Array`
   * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION("IDENTITY")("CODES")`.
-  * Example: `DIMENSION{"S01C03"}{"OBSERVATIONS"}= [null, "Republic of Finland since 1944"];`
-  * Example: `DIMENSION{"S01C03"}{"OBSERVATIONS"} = [1:"Republic of Finland since 1944"];`
+  * Example: `DIMENSION("S01C03"){"OBSERVATIONS"}= [null, "Republic of Finland since 1944"];`
+  * Example: `DIMENSION("S01C03"){"OBSERVATIONS"} = [1:"Republic of Finland since 1944"];`
 ##### DIMENSION`("IDENTITY")`{"ELIMINATION"}
   * Mandatory: **No**
   * Type: `String`
@@ -244,13 +244,13 @@ These entries can be broken down by the following properties:
     * Identify the item intended for aggregation purpose
     * Identify the item that does not belong to the relative classification 
     * Identify the item that must be suppressed for post-processing.
-  * Example: `DIMENSION{"C0233R01"}{"ELIMINATION"} = "total";
+  * Example: `DIMENSION("C0233R01"){"ELIMINATION"} = "total"`;
   
 ### DATA
   * Mandatory: **No**
   * Type: `Array`
   * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
-Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION("IDENTITY")("CODES")** `KEYWORD`(s) as ordering input.
+Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION`("IDENTITY")`{"CODES"}** `KEYWORD`(s) as ordering input.
   * Recommendations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`. To improve the human readability of the `DATA` (i.e. eyeball search) it is recommended to divide the `DATA` in multiple rows, following a 2-dimensional representation (i.e. CSV-like style)
   * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
   * **`[Stat.fi]`**: `DATA` divided into multiple rows for eyeball search as a recommendation
@@ -280,8 +280,8 @@ This entry can be structured by using any identity, property, language as follow
   * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The identities and properties are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfil custom business requirements but they will not be generally available under the **PXS (Standard)**.
   * Examples: 
     - `EXTENSION("OFFICIAL") = true;` 
-    - `EXTENSION{"METHODOLOGY"}("NAME") = "Eurostat EC;` 
-    - `EXTENSION{"METHODOLOGY"}("LINK") = "https://ec.europa.eu/eurostat/web/energy/methodology";`
+    - `EXTENSION("METHODOLOGY"){"NAME"} = "Eurostat EC;` 
+    - `EXTENSION("METHODOLOGY"){"LINK"} = "https://ec.europa.eu/eurostat/web/energy/methodology";`
 
 ## Time Syntax (recommendation)
 
@@ -316,5 +316,5 @@ Based on the chosen Frequency, then the codes listed in the **DIMENSION{"IDENTIT
 
 1. **`[Stat.fi]`**: maximum length of inputs/values. **`[CSO.ie]`**: happy to discuss
 2. **`[Stat.fi]`**: Title Vs Auto Generated Title. **`[CSO.ie]`**: We believe the Auto Generate Title is irrelevant, because can be self-derived. Also, it cannot be auto-generated in a multi-language table, because there are missing grammar rules on how to concatenate the text-based information.
-3. **`[Stat.fi]`**: create an ACCURACY property to mark the number of decimal places to show and round accordingly. **`[CSO.ie]`**: Understood… currently we do not have such distinction, but we see the need, perhaps as an optional property. We cannot think of a way to standardize the type of rounding as they do not follow a standard convention… like the “Banker’s rounding” used in our National Accounts. Ideas? We are open to discussion.
+3. **`[Stat.fi]`**: create an **ACCURACY **property to mark the number of decimal places to show and round accordingly. **`[CSO.ie]`**: Understood… currently we do not have such distinction, but we see the need, perhaps as an optional property. We cannot think of a way to standardize the type of rounding as they do not follow a standard convention… like the “Banker’s rounding” used in our National Accounts. Ideas? We are open to discussion.
 
