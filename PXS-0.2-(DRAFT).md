@@ -69,7 +69,7 @@ i.e. `[1234.56,null,"Hello World"]`.
 
 * `("IDENTITY")`: an identity is represented by a type of `String` enclosed within the _ROUNDY-brackets_ `()` characters. It is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
 * `{"PROPERTY"}`: a property is represented by a type of `String` enclosed within the _CURLY-brackets_ `{}` characters. It is optional and attached to any `KEYWORD` or `KEYWORD("IDENTITY")`. It is used to define a set of properties against a `KEYWORD` or `("IDENTITY")`. 
-* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `("IDENTITY")`or `{"PROPERTY"}`. It defines a specific language by using the [2-Digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), [3-Digit ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes), [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language codes with reference to a value from the **LANGUAGES** `KEYWORD`. Please refer to the keyword [LANGUAGES](#LANGUAGES) for more details. i.e. `["en"]` for English or `["fi"]` for Finnish etc...
+* `["LANGUAGE"] a language is represented by a type of `String` enclosed within the square brackets `[]`characters. It can be attached to any `KEYWORD`, `("IDENTITY")`or `{"PROPERTY"}`. It defines a specific language by using the [2-Digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), [3-Digit ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes), [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language codes with reference to a value from the **LANGUAGES** `KEYWORD`. Please refer to the keyword [LANGUAGES](#LANGUAGES) for more details. i.e. `["en"]` for English or `["fi"]` for Finnish etc...
 * Every unique possible combinations of `KEYWORD`, `("IDENTITY")`, `{"PROPERTY"}`, `["LANGUAGE"]` can be expressed only once in the entire document. Duplicate combinations (overriding) are not allowed because `KEYWORD`s are unsorted in the document.
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
@@ -113,7 +113,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Example: `LANGUAGES = ["en-Latn-UK", "fi-Latn-FI"];`
   * **`[Stat.Fi]`**: recommendation for language codes extended to include **IETF BCP-47** (aka Windows Locales) to support local variants such as `bs-Cyrl-BA`
 
-### TITLE`<"LANGUAGE">`
+### TITLE`["LANGUAGE"]`
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the short title for the Dataset, language specific.
@@ -136,9 +136,9 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dataset, language specific.
-  * Example: `NOTE<["en"] = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
+  * Example: `NOTE["en"] = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
-### COPYRIGHT`("PROPERTY")`
+### COPYRIGHT`{"PROPERTY"}`
 This entry provides information about Copyright and is broken down by the following properties:
 ##### COPYRIGHT("CODE")
   * Mandatory: **No**
