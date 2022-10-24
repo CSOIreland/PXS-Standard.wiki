@@ -11,7 +11,7 @@
 
 ## Introduction
 
-This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from [Statistics Finland](https://www.stat.fi/index_en.html) and posting queries open to discussion. Please refer to the sample files [0.2.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) and [0.2.draft.a.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.associative.pxs) (`show casing the alternative usage of associative arrays`).
+This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from [Statistics Finland](https://www.stat.fi/index_en.html) and posting queries open to discussion. Please refer to the sample files [0.2.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) and [0.2.draft.a.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.associative.pxs) (_highlighting the alternative usage of associative arrays_).
 
 ### Comments by
 * **`[Stat.fi]`** _Statistic Finland_
@@ -20,7 +20,7 @@ This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedba
 
 ## Main Scope
 
-The main scope of this version is to provide the following features:
+The main scope of this version is to provide the following features used to measure any observation regarding changes:
 1. Evolve the current [PX Format](https://github.com/CSOIreland/PXS-Standard/files/5095402/px-file_format_specification_2013.pdf) to a **Standard**
 2. Use a `text/plain` file type as digital support
 3. Describe fully and unambiguously the statistical data & meta-data across multiple languages within a single **Dataset**
