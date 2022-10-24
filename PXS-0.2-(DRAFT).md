@@ -178,7 +178,7 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the Dimensions Codes that identify the classifications in the Dataset. They must be values from the **INDEXES** `KEYWORD`.
-  * Example: `ROLE("CLASSIFICATION") = ["C0233R01", "C0233R02", "C0233R03"];`
+  * Example: `ROLE{"CLASSIFICATION"} = ["C0233R01", "C0233R02", "C0233R03"];`
 ##### ROLE("GEO")
   * Mandatory: **No**
   * Type: `String`
@@ -201,50 +201,50 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
 Each Dimension is identified by setting the `("IDENTITY")` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
 These entries can be broken down by the following properties:
-##### DIMENSION`{"IDENTITY"}`("NAME")`["LANGUAGE"]`
+##### DIMENSION`("IDENTITY")`{"NAME"}`["LANGUAGE"]`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the name of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("NAME")` applies to every Dimension role.
-  * Example: `DIMENSION{"TIME(A)"}("NAME")["en"] = "Census Years";`
-##### DIMENSION`("IDENTITY")`("UNITS")`["LANGUAGE"]`
+  * Description: the name of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `{"NAME"}` applies to every Dimension role.
+  * Example: `DIMENSION{"TIME(A)"}{"NAME"}["en"] = "Census Years";`
+##### DIMENSION`("IDENTITY")`{"UNITS"}`["LANGUAGE"]`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the units of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
-  * Example: `DIMENSION{"S01C03"}("UNITS")["en"] = "Euro";` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`("IDENTITY")`("COMMENT")`["LANGUAGE"]`
+  * Description: the units of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METR[IC")** `KEYWORD`.
+  * Example: `DIMENSION{"S01C03"}"UNITS"}"en"] = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+##### DIMENSION`("IDENTITY")`{"COMMENT"}`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dimension, language specific.
-  * Example: `DIMENSION{"S01C03"}("COMMENT") = "List of currencies";`
-##### DIMENSION`("IDENTITY")`("PRECISION")
+  * Example: `DIMENSION{"S01C03"}{"COMMENT"} = "List of currencies";`
+##### DIMENSION`("IDENTITY")`{"PRECISION"}
   * Mandatory: **Yes**
   * Type: `Number`
   * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
   * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`("IDENTITY")`("CODES")
+##### DIMENSION`("IDENTITY")`{"CODES"}
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Codes described in the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
-  * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi", "total"];` 
-##### DIMENSION`("IDENTITY")`("VALUES")`["en"]`
+  * Example: `DIMENSION{"C0233R01"}{"CODES"} = ["ie", "fi", "total"];` 
+##### DIMENSION`("IDENTITY")`{"VALUES"}`["en"]`
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Values described the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION("IDENTITY")("CODES")** `KEYWORD`.
   * Example: `DIMENSION{"C0233R01"}("VALUES")["en"]= ["Ireland", "Finland", "Total"];` 
-##### DIMENSION`{"IDENTITY"}`("OBSERVATIONS")`["LANGUAGE"]`
+##### DIMENSION`("IDENTITY")`{"OBSERVATIONS"}`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `Array`
   * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION("IDENTITY")("CODES")`.
-  * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [null, "Republic of Finland since 1944"];`
-  * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [1:"Republic of Finland since 1944"];`
-##### DIMENSION`("IDENTITY")`("ELIMINATION")
+  * Example: `DIMENSION{"S01C03"}{"OBSERVATIONS"}= [null, "Republic of Finland since 1944"];`
+  * Example: `DIMENSION{"S01C03"}{"OBSERVATIONS"} = [1:"Republic of Finland since 1944"];`
+##### DIMENSION`("IDENTITY")`{"ELIMINATION"}
   * Mandatory: **No**
   * Type: `String`
-  * Description: the item among the DIMENSION`("IDENTITY")`("CODES") intended for elimination. Elimination can lead to several use-cases:
+  * Description: the item among the DIMENSION`("IDENTITY")`{"CODES} intended for elimination. Elimination can lead to several use-cases:
     * Identify the item intended for aggregation purpose
     * Identify the item that does not belong to the relative classification 
     * Identify the item that must be suppressed for post-processing.
-  * Example: `DIMENSION{"C0233R01"}("ELIMINATION") = "total";
+  * Example: `DIMENSION{"C0233R01"}{"ELIMINATION"} = "total";
   
 ### DATA
   * Mandatory: **No**
