@@ -11,7 +11,7 @@
 
 ## Introduction
 
-This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from [Statistics Finland](https://www.stat.fi/index_en.html) and posting queries open to discussion. Please refer to the file [0.2.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) as a sample.
+This document is the **DRAFT 0.2** of the **PXS (Standard)**, merging the feedback from [Statistics Finland](https://www.stat.fi/index_en.html) and posting queries open to discussion. Please refer to the sample files [0.2.draft.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.pxs) and [0.2.draft.a.pxs](https://cdn.jsdelivr.net/gh/CSOIreland/PXS-Standard/sample/0.2.draft.associative.pxs) (`show casing the alternative usage of associative arrays`).
 
 ### Comments by
 * **`[Stat.fi]`** _Statistic Finland_
