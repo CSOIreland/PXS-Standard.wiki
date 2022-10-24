@@ -65,22 +65,22 @@ i.e. `[1234.56,null,"Hello World"]`.
 
 
 ## KEYWORD Syntax
-`KEYWORD`(s) are oriented to a general Object representation, having an (optional) identity `{"IDENTITY"}`, (optional) property `("PROPERTY")` and (optional) language `<"LANGUAGE">`. 
+`KEYWORD`(s) are oriented to a general Object representation, having an (optional) identity `("IDENTITY")`, (optional) property `{"PROPERTY"}` and (optional) language `["LANGUAGE"]`. 
 
-* `{"IDENTITY"}`: an identity is represented by a type of `String` enclosed within the _curly-brackets_ `{}` characters. It is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
-* `("PROPERTY")`: a property is represented by a type of `String` enclosed within the _round-brackets_ `()` characters. It is optional and attached to any `KEYWORD` or `KEYWORD{"IDENTITY"}`. It is used to define a set of properties against a `KEYWORD` or `{"IDENTITY"}`. 
-* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `{"IDENTITY"}`or `("PROPERTY")`. It defines a specific language by using the [2-Digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), [3-Digit ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes), [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language codes with reference to a value from the **LANGUAGES** `KEYWORD`. Please refer to the keyword [LANGUAGES](#LANGUAGES) for more details. i.e. `<"en">` for English or `<"fi">` for Finnish etc...
-* Every unique possible combinations of `KEYWORD`, `{"IDENTITY"}`, `("PROPERTY")`, `<"LANGUAGE">` can be expressed only once in the entire document. Duplicate combinations (overriding) are not allowed because `KEYWORD`s are unsorted in the document.
+* `("IDENTITY")`: an identity is represented by a type of `String` enclosed within the _ROUNDY-brackets_ `()` characters. It is optional and attached to a `KEYWORD`. It is used to identify different variations of the same `KEYWORD` or simply create an abstract nested level.
+* `{"PROPERTY"}`: a property is represented by a type of `String` enclosed within the _CURLY-brackets_ `{}` characters. It is optional and attached to any `KEYWORD` or `KEYWORD("IDENTITY")`. It is used to define a set of properties against a `KEYWORD` or `("IDENTITY")`. 
+* `<"LANGUAGE">`: a language is represented by a type of `String` enclosed within the _less/greater-than_ `<>` characters. It can be attached to any `KEYWORD`, `("IDENTITY")`or `{"PROPERTY"}`. It defines a specific language by using the [2-Digit ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), [3-Digit ISO 639-2](https://en.wikipedia.org/wiki/List_of_ISO_639-2_codes), [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language codes with reference to a value from the **LANGUAGES** `KEYWORD`. Please refer to the keyword [LANGUAGES](#LANGUAGES) for more details. i.e. `["en"]` for English or `<"fi">` for Finnish etc...
+* Every unique possible combinations of `KEYWORD`, `("IDENTITY")`, `{"PROPERTY"}`, `["LANGUAGE"]` can be expressed only once in the entire document. Duplicate combinations (overriding) are not allowed because `KEYWORD`s are unsorted in the document.
 
 `KEYWORD`(s) can then be expressed by the following general syntax:
   * `KEYWORD`: with  no identity, no property and language neutral.
-  * `KEYWORD<"LANGUAGE">`: with no identity, no property and language specific.
-  * `KEYWORD("PROPERTY")`: with  no identity, a property and language neutral.
-  * `KEYWORD("PROPERTY")<"LANGUAGE">`: with  no identity, a property and language specific.
-  * `KEYWORD{"IDENTITY"}`: with a identity, no property and language neutral.
-  * `KEYWORD{"IDENTITY"}<"LANGUAGE">`: with an identity, no property and language specific.
-  * `KEYWORD{"IDENTITY"}("PROPERTY")`: with an identity, a property and language neutral.
-  * `KEYWORD{"IDENTITY"}("PROPERTY")<"LANGUAGE">`: with an identity, a property and and language specific.
+  * `KEYWORD["LANGUAGE"]`: with no identity, no property and language specific.
+  * `KEYWORD{"PROPERTY"}`: with  no identity, a property and language neutral.
+  * `KEYWORD({"PROPERTY"}["LANGUAGE"]`: with  no identity, a property and language specific.
+  * `KEYWORD("IDENTITY")`: with a identity, no property and language neutral.
+  * `KEYWORD("IDENTITY")[LANGUAGE"]`: with an identity, no property and language specific.
+  * `KEYWORD("IDENTITY"){"PROPERTY"}`: with an identity, a property and language neutral.
+  * `KEYWORD(IDENTITY"){"PROPERTY"}["LANGUAGE"]`: with an identity, a property and and language specific.
 
 ## KEYWORD List
 This section provides information about all available `KEYWORD`(s) with their identities , properties and languages where applicable:
@@ -94,7 +94,7 @@ This section provides information about all available `KEYWORD`(s) with their id
 ### LINK
   * Mandatory: **No**
   * Type: `String`
-  * Description: the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the specific PXS document.
+  * Description: the absolute **Hypertext Reference** (i.e. _HTTP(s)_ link) to the specific PXS document.
   * Example: `LINK= "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MSM01/PXS/0.1";`
 
 ### MATRIX
@@ -117,13 +117,13 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **Yes**
   * Type: `String`
   * Description: the short title for the Dataset, language specific.
-  * Example: `TITLE<"en"> = "Consumer Price Index";`
+  * Example: `TITLE["en"] = "Consumer Price Index";`
 
 ### DESCRIPTION`<"LANGUAGE">`
   * Mandatory: **No**
   * Type: `String`
   * Description: the general description of the Dataset, language specific.
-  * Example: `DESCRIPTION<"en"> = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
+  * Example: `DESCRIPTION["en"] = "Monthly unemployment records released by the [b]Revenue[/b] ...";`
   * **`[Stat.fi]`**: refer to BBCode as a recommendation. 
 
 ### UPDATED
@@ -136,7 +136,7 @@ This section provides information about all available `KEYWORD`(s) with their id
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dataset, language specific.
-  * Example: `NOTE<"en"> = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
+  * Example: `NOTE<["en"] = "This statistic complies with the [b]EU Directive 123/A[/b] of 2003 ...";`
 
 ### COPYRIGHT`("PROPERTY")`
 This entry provides information about Copyright and is broken down by the following properties:
@@ -153,7 +153,7 @@ This entry provides information about Copyright and is broken down by the follow
 ##### COPYRIGHT("LINK")
   * Mandatory: **No**
   * Type: `String`
-  * Description: the **Hypertext REFerence** (i.e. HTTP(s) link) to the entity owning the Copyright.
+  * Description: the **Hypertext Reference** (i.e. HTTP(s) link) to the entity owning the Copyright.
   * Example: `COPYRIGHT("LINK") = "https://www.stat.fi";`
 
 ### INDEXES
@@ -188,7 +188,7 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
 ### GEOLINK
   * Mandatory: **No**
   * Type: `String`
-  * Description: the Geo (geographical) reference of the Classification specified in the **ROLE("GEO")** `KEYWORD` in the Dataset. This is the absolute **Hypertext REFerence** (i.e. _HTTP(s)_ link) to the geographical layer in order to plot the Dataset over a map. It is recommended to use a [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) reference for standardisation. 
+  * Description: the Geo (geographical) reference of the Classification specified in the **ROLE("GEO")** `KEYWORD` in the Dataset. This is the absolute **Hypertext Reference** (i.e. _HTTP(s)_ link) to the geographical layer in order to plot the Dataset over a map. It is recommended to use a [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) reference for standardisation. 
   * Example: `GEOLINK= "https://map.repo.ie/counties_2020.json";`
 
 ### OFFICIAL
@@ -197,50 +197,50 @@ This entry define the Role for each Dimension in the Dataset and is broken down 
   * Description: the binary indicator marking the Dataset as Official/Unofficial statistics. The definition of Official is not set and it is recommend to describe the context in the **NOTE** `KEYWORD`.
   * Example: `OFFICIAL = true;`
 
-### DIMENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
+### DIMENSION`'("IDENTITY"){"PROPERTY"}["LANGUAGE"]`
 This keyword provides the meta-data information related to every Dimensions in the Dataset.
-Each Dimension is identified by setting the `{"IDENTITY"}` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
+Each Dimension is identified by setting the `("IDENTITY")` to the relative Dimension Code taken from the **INDEXES** `KEYWORD`.
 These entries can be broken down by the following properties:
 ##### DIMENSION`{"IDENTITY"}`("NAME")`<"LANGUAGE">`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the name of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("NAME")` applies to every Dimension role.
-  * Example: `DIMENSION{"TIME(A)"}("NAME")<"en"> = "Census Years";`
-##### DIMENSION`{"IDENTITY"}`("UNITS")`<"LANGUAGE">`
+  * Description: the name of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("NAME")` applies to every Dimension role.
+  * Example: `DIMENSION{"TIME(A)"}("NAME")["en"] = "Census Years";`
+##### DIMENSION`("IDENTITY")`("UNITS")`["LANGUAGE"]`
   * Mandatory: **Yes**
   * Type: `String`
-  * Description: the units of the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
-  * Example: `DIMENSION{"S01C03"}("UNITS")<"en"> = "Euro";` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`{"IDENTITY"}`("COMMENT")`<"LANGUAGE">`
+  * Description: the units of the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("UNITS")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
+  * Example: `DIMENSION{"S01C03"}("UNITS")["en"] = "Euro";` having also `ROLE("METRIC") = "S01C03";`
+##### DIMENSION`("IDENTITY")`("COMMENT")`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `String`
   * Description: additional text-based information about the Dimension, language specific.
   * Example: `DIMENSION{"S01C03"}("COMMENT") = "List of currencies";`
-##### DIMENSION`{"IDENTITY"}`("PRECISION")
+##### DIMENSION`("IDENTITY")`("PRECISION")
   * Mandatory: **Yes**
   * Type: `Number`
   * Description: the decimal precision expressed as a positive integer including zero (0) of the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("PRECISION")` applies only to the Dimension having the **ROLE("METRIC")** `KEYWORD`.
   * Example: `DIMENSION{"S01C03"}("PRECISION") = 2;` having also `ROLE("METRIC") = "S01C03";`
-##### DIMENSION`{"IDENTITY"}`("CODES")
+##### DIMENSION`("IDENTITY")`("CODES")
   * Mandatory: **Yes**
   * Type: `Array`
   * Description: the list of Variable Codes described in the Dimension associated to the specified `{"IDENTITY"}`, language neutral. The property `("CODES")` applies to every Dimension role. The physical order of the Variable Codes in the array is very important as it determines the sorting of the variables under the **DATA** `KEYWORD` according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm. 
   * Example: `DIMENSION{"C0233R01"}("CODES") = ["ie", "fi", "total"];` 
-##### DIMENSION`{"IDENTITY"}`("VALUES")`<"en">`
+##### DIMENSION`("IDENTITY")`("VALUES")`["en"]`
   * Mandatory: **Yes**
   * Type: `Array`
-  * Description: the list of Variable Values described the Dimension associated to the specified `{"IDENTITY"}`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`.
-  * Example: `DIMENSION{"C0233R01"}("VALUES")<"en"> = ["Ireland", "Finland", "Total"];` 
-##### DIMENSION`{"IDENTITY"}`("OBSERVATIONS")`<"LANGUAGE">`
+  * Description: the list of Variable Values described the Dimension associated to the specified `("IDENTITY")`, language specific. The property `("VALUES")` applies to every Dimension role. The physical order of the Variable Values must match the same order used in the **DIMENSION("IDENTITY")("CODES")** `KEYWORD`.
+  * Example: `DIMENSION{"C0233R01"}("VALUES")["en"]= ["Ireland", "Finland", "Total"];` 
+##### DIMENSION`{"IDENTITY"}`("OBSERVATIONS")`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `Array`
-  * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION{"IDENTITY"}("CODES")`.
+  * Description: list of meta-observations about the Dimension's Variables, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the `DIMENSION("IDENTITY")("CODES")`.
   * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [null, "Republic of Finland since 1944"];`
   * Example: `DIMENSION{"S01C03"}("OBSERVATIONS") = [1:"Republic of Finland since 1944"];`
-##### DIMENSION`{"IDENTITY"}`("ELIMINATION")
+##### DIMENSION`("IDENTITY")`("ELIMINATION")
   * Mandatory: **No**
   * Type: `String`
-  * Description: the item among the DIMENSION`{"IDENTITY"}`("CODES") intended for elimination. Elimination can lead to several use-cases:
+  * Description: the item among the DIMENSION`("IDENTITY")`("CODES") intended for elimination. Elimination can lead to several use-cases:
     * Identify the item intended for aggregation purpose
     * Identify the item that does not belong to the relative classification 
     * Identify the item that must be suppressed for post-processing.
@@ -250,7 +250,7 @@ These entries can be broken down by the following properties:
   * Mandatory: **No**
   * Type: `Array`
   * Description: the list of data values in the Dataset. This `KEYWORD` is omitted when generating a PXS document containing meta-data information only.
-Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION{"IDENTITY"}("CODES")** `KEYWORD`(s) as ordering input.
+Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array is arranged according to the [Row-Major-Order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) algorithm using the **INDEXES** and **DIMENSION("IDENTITY")("CODES")** `KEYWORD`(s) as ordering input.
   * Recommendations: the recommended and probably the best place to position the `DATA` is at the end of the document, as the very last `KEYWORD`. To improve the human readability of the `DATA` (i.e. eyeball search) it is recommended to divide the `DATA` in multiple rows, following a 2-dimensional representation (i.e. CSV-like style)
   * Example: `DATA = [1234, null, null, 3456.78, true, "Pending"];`
   * **`[Stat.fi]`**: `DATA` divided into multiple rows for eyeball search as a recommendation
@@ -262,7 +262,7 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
   * **`[Stat.fi]`**: `DATA` as a space separated list of values
   * **`[CSO.ie]`**: Values must be always stick to the `Scalar Types` or `Structured Types` proposed in the standard. There cannot be 2 conflicting ways for defining an `Array` of values.
 
-### STATUS`<"LANGUAGE">`
+### STATUS`["LANGUAGE"]`
   * Mandatory: **No**
   * Type: `Array`
   * Description: the list of meta-information against each data value, language specific. Each value in the array can accept any _Scalar_ value type. The physical order of the values in the array must implement the same ordering of the **DATA** `KEYWORD`(s). 
@@ -271,10 +271,10 @@ Each value in the array can accept any _Scalar_ value type. The physical order o
 
 ### EXTENSION
 This entry can be structured by using any identity, property, language as following:
-##### EXTENSION`{"IDENTITY"}`
-##### EXTENSION`{"IDENTITY"}<"LANGUAGE">`
-##### EXTENSION`{"IDENTITY"}("PROPERTY")`
-##### EXTENSION`{"IDENTITY"}("PROPERTY")<"LANGUAGE">`
+##### EXTENSION`("IDENTITY")`
+##### EXTENSION`("IDENTITY")["LANGUAGE"]`
+##### EXTENSION`("IDENTITY"){"PROPERTY"}`
+##### EXTENSION`("IDENTITY"){"PROPERTY"}[LANGUAGE"]`
   * Mandatory: **No**
   * Type: `String`, `Date`, `Number`, `Boolean`, `Null`, `Array`
   * Description: it allows to extend the standard `KEYWORD`(s) with custom entries. The identities and properties are completely arbitrary. There is no limit to the number and variation of extensions. These are particularly useful to fulfil custom business requirements but they will not be generally available under the **PXS (Standard)**.
