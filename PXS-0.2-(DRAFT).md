@@ -53,17 +53,22 @@ This section illustrates the general set of rules defining the structured statem
   * `Null`: NOT enclosed within any characters. i.e. `null`
 * _Structured_ value types:
   * `Array`: enclosed within _square-bracket_ `[]` characters, with each value represented by any _Scalar_ value type and separated by the _coma_ `,` character. Values in the array are ordered according to their physical position. 
-i.e. `[1234.56,null,"Hello World"]`.
+i.e. `[1234.56,null,null,"Hello World"]`.
+  * `Associative Array`: enclosed within _square-bracket_ `[]` characters, with each record is a key-pair `index`:`value` separated by the _coma_ `,` character and . The operator that relates the `index` to the `value` is the _colon_ `:` character. The `index` is positive integer number starting from 0 (zero) and representing the absolute physical position of the record in the array. The `value` is represented by any _Scalar_ value type. `null` values can be omitted for better compression.
+i.e. `[0:1234.56,3:"Hello World"]`.
 * Any HREF (Hypertext REFerence) such as _HTTP(s)_ links use the _absolute_ notation (i.e. https://www.something.com/home/subject) rather then the _relative_ one (i.e. /home/subject). 
 * Zero (0) or more _white-space_ characters like _spaces_, _tabs_, _line-breaks_ (see _Regular Expression_ `*\s`) are allowed before and after the following special characters.  This is to comply with the majority of coding languages, providing code-flexibility and human-readability. i.e. `KEYWORD = "Hello World";` or `[ 1234.56, null ]` etc...
   * _equal_ `=` 
   * _coma_ `,` 
+  * _colon_ `:` 
   * _semi-colon_ `;` 
   * _curly-brackets_ `{}` 
   * _square-brackets_ `[]` 
   * _round-brackets_ `()`
   * _less/greater-than_ `<>`
 
+* **`[Stat.fi]`**: Include the _colon_ `:` character and suggest associative relationship.
+* **`[CSO.ie]`**: Agreed. Associative Arrays proposed for structured types.
 
 ## KEYWORD Syntax
 `KEYWORD`(s) are oriented to a general Object representation, having an (optional) identity `("IDENTITY")`, (optional) property `{"PROPERTY"}` and (optional) language `["LANGUAGE"]`. 
