@@ -29,7 +29,7 @@ The main scope of this version is to provide the following features used to meas
 6. Enable the unambiguous exchange of the Dataset across different systems
 7. Enable the unambiguous dissemination of the Dataset to the general public
 8. Allow flexibility to fit different business requirements
-9. Possibility to convert from PX to PXS
+9. Possibility to convert from PX (Format) to PXS (Standard)
 
 **N.B.** The PXS (Standard) breaks any backward compatibility with existing PX (Format).
 
